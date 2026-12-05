@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Experiment outputs: one write-once folder per run, never committed
+results/
+
+# Agent scratch: test-run logs and judge artifacts
+.logs/
+
+# Env files: never committed
+.env
+.env.*
+!.env.example
