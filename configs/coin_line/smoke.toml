@@ -1,0 +1,40 @@
+# Smoke run: every coin mode, an odd line length (probe at the ceiling of L/2), paired starts. Seconds.
+schema = 1
+name = "smoke"
+description = "Smoke-size baseline: L 4 and 5, widths 2 and 8, every coin mode, 16 seeds, 64 steps."
+
+[seeds]
+run_seed = 1
+n_seeds = 16
+paired = true
+
+[model]
+kind = "two_layer_relu"
+encoding = "absolute"
+
+[training]
+n_steps = 64
+checkpoints = "doubling"
+
+[runtime]
+device = "cpu"
+dtype = "float64"
+threads = 1
+
+[[grid]]
+line_length = [4, 5]
+width = [2, 8]
+init_scale = [0.3, 1]
+step_size = [0.1]
+coin = [
+  { mode = "a8_epsilon", epsilon = 0 },
+  { mode = "a8_epsilon", epsilon = "1/2" },
+  { mode = "right_share", right_share = 0.9 },   # epsilon 4/15 at L = 4, 1/4 at L = 5
+]
+
+[[grid]]  # full position control: half the coins at cell 1, half at the right end (right share 5/8, not A8's shape)
+line_length = [4]
+width = [2, 8]
+init_scale = [0.3, 1]
+step_size = [0.1]
+coin = [ { mode = "coin_weights", weights = [0, "1/2", 0, 0, "1/2"] } ]

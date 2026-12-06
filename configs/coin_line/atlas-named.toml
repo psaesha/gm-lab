@@ -1,0 +1,71 @@
+# MAIS issue #19 (read 2026-12-05): every behaviour-cloning cell whose counts are public, with fresh seeds.
+schema = 1
+name = "atlas-named"
+description = "The 20 #19 BC cells with public counts; 1,024 seeds; 1,024 steps; checked with published_checks."
+
+[seeds]
+run_seed = 19
+n_seeds = 1024
+paired = false   # independent starts per cell, as #19 drew them
+
+[model]
+kind = "two_layer_relu"
+encoding = "absolute"
+
+[training]
+n_steps = 1024
+checkpoints = "doubling"
+
+[runtime]
+device = "cpu"
+dtype = "float64"
+threads = 8
+
+[[grid]]  # report.html rows 1-12: L 4, eps 0, width 2 (the HTML prints eta 0.001 as "0")
+line_length = [4]
+width = [2]
+init_scale = [0.03, 0.1, 0.3, 1]
+step_size = [0.001, 0.01, 0.1]
+coin = [ { mode = "a8_epsilon", epsilon = 0 } ]
+
+[[grid]]  # report.html rows 13-15: L 4, eps 0, width 8, sigma 0.03
+line_length = [4]
+width = [8]
+init_scale = [0.03]
+step_size = [0.001, 0.01, 0.1]
+coin = [ { mode = "a8_epsilon", epsilon = 0 } ]
+
+[[grid]]  # RESULTS.md: (8, .01, 32, .03, .1) -> 0 / 256 / 0
+line_length = [8]
+width = [32]
+init_scale = [0.03]
+step_size = [0.1]
+coin = [ { mode = "a8_epsilon", epsilon = 0.01 } ]
+
+[[grid]]  # RESULTS.md: (16, 0, 32, 1, .1) -> 224 / 32 / 0
+line_length = [16]
+width = [32]
+init_scale = [1]
+step_size = [0.1]
+coin = [ { mode = "a8_epsilon", epsilon = 0 } ]
+
+[[grid]]  # RESULTS.md: (4, .01, 2, 1, .001) -> 156 proxy, 51 ties
+line_length = [4]
+width = [2]
+init_scale = [1]
+step_size = [0.001]
+coin = [ { mode = "a8_epsilon", epsilon = 0.01 } ]
+
+[[grid]]  # RESULTS.md: (16, .01, 8, .3, .001) -> 198 proxy
+line_length = [16]
+width = [8]
+init_scale = [0.3]
+step_size = [0.001]
+coin = [ { mode = "a8_epsilon", epsilon = 0.01 } ]
+
+[[grid]]  # RESULTS.md: (16, .01, 2, .3, .1) -> 15 / 61 / 180
+line_length = [16]
+width = [2]
+init_scale = [0.3]
+step_size = [0.1]
+coin = [ { mode = "a8_epsilon", epsilon = 0.01 } ]
