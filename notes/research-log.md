@@ -253,3 +253,30 @@ start draw, training data and gradient, counting goal units at every step.
 2. The stuck width-8 networks lose their last goal unit during the shortcut stage, within the first 256 steps, and
    never regain one.
 3. At every width, most of the starting goal units that are lost are lost within the first 256 steps.
+
+### Step-by-step trace — observations
+
+Run by the user on the laptop CPU (4 threads), 2026-12-10: 41 s, 174 s and 837 s at widths 8, 32 and 128 (about
+18 minutes in all). Scratch script, not in the repo; nothing was written under `results/`. Against the predictions:
+1. Held. Verdicts agree with the saved GPU runs for all 3 × 1,024 networks, and the final weights agree within
+   2.4×10⁻¹⁵ relative.
+2. Held, and earlier than predicted. Every stuck width-8 network (173) has had no goal unit since step 13 or earlier
+   (median step 2; about a quarter since step 0), and none regained one.
+3. Held. Of the starting goal units lost by step 16,384, the last loss came by step 256 for 99.7% / 99.5% / 97.2% at
+   widths 8 / 32 / 128 (by step 16: 99.5% / 97.4% / 85%).
+
+**Correction to the entry above: lost goal units can come back, and new ones form.**
+- At width 8, the networks with no goal unit number 75 at step 0, 323 at step 16, and 189 from step 4,096 on.
+- 134 networks that had none at step 16 later had one, and all 134 end on the goal side. In 66 of them a starting
+  goal unit came back.
+- At every width, units that were not goal units at the start became one: 206 / 1,235 / 6,085 are still goal units
+  at the end, at a median step of about 150–170.
+- By the argument above, the only way to gain a goal unit is the gap it named: a unit that is on for a corrective
+  state and whose output weight turns negative. So that gap is a main route, not a corner case. The trace did not
+  record output weights, so the route is deduced, not observed.
+- Width 32: 2 networks had no goal unit at steps 8–32, and both recovered. Width 128: no network ever had none.
+
+Reading: whether a width-8 network gets stuck is settled in its first ~13 steps. The early "step right" push strips
+goal units: the mean per width-8 network falls from 2.28 at step 0 to 1.10 at step 16. Most networks left with none
+later rebuild one, but 173 never do. What separates the two groups is not yet checked. One candidate is whether any
+unit with a positive output weight is still on for a corrective state; 168 of the 173 have no unit on there at the end.
