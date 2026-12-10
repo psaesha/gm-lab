@@ -1,7 +1,7 @@
 # gm-lab — system map
 
 Research code for goal misgeneralisation, built first for MAIS-A8's coin line. This file is the as-built map of the
-code. What the project asks and how to run it are in `README.md`.
+code. What the project asks is in `README.md`; how to run it is in `docs/running.md`.
 
 ## How the pieces connect
 

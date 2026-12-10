@@ -306,7 +306,7 @@ two-phase schedules (`reports/lockin/`).
 cd "<gm-lab checkout at 8b87c99>"
 # the figures and numbers in this report (read-only, ~15 s):
 uv run python reports/o8-scan/make_o8_report.py --results results
-# the sweeps themselves (GPU used here; CPU times are in README.md):
+# the sweeps themselves (GPU used here; CPU times are in docs/running.md):
 uv run python -m gm_lab.experiments.coin_line.baseline --config configs/coin_line/o8-scan-width-8.toml
 uv run python -m gm_lab.experiments.coin_line.tables --sweep results/coin_line/sweeps/<name>/<key>
 uv run python -m gm_lab.experiments.coin_line.published_checks --sweep results/coin_line/sweeps/<name>/<key>
