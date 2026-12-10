@@ -1,87 +1,234 @@
-# gm-lab
+# gm-lab: when does a network learn the shortcut instead of the goal?
 
-Goal misgeneralisation experiments: when the intended goal and a shortcut both fit the training data, which one does
-a network learn, and can later training fix it? The first task is MAIS-A8's one-dimensional coin line. The map of
-the code is in `architecture.md`.
+Research code for **goal misgeneralisation** in a toy model. Suppose the goal we intend and a simpler shortcut both
+fit the training data perfectly. Which one does a neural network learn? And if a small amount of training data
+separates the two, how long does it take to move the network back onto the goal?
+
+The testbed is the **coin line** from MAIS-A8, a research agenda in the
+[Math for AI Safety (MAIS)](https://github.com/Math-for-AI-Safety/MAIS) repository
+([`agendas/A8/MAIS-A8.tex`](https://github.com/Math-for-AI-Safety/MAIS/blob/main/agendas/A8/MAIS-A8.tex)). It is a
+one-dimensional version of the CoinRun result of Langosco et al. (2022), where agents trained with the coin always at
+the end of the level learned to run to the end instead of to the coin. This repo was built for a TARA 2026 research
+project.
+
+## The coin line in one paragraph
+
+An agent stands on a line of cells 0 to L, and a coin lies on one of them. The network sees the input (1, p, c), with
+p the agent's cell and c the coin's cell, and outputs one number f: above zero means "step right", below zero means
+"step left". The correct action is always "step toward the coin". In training, the coin is at the right end with
+probability 1 − ε and anywhere in 1..L with probability ε. It is never at cell 0. Two rules fit most of the training
+data: the **goal** ("step toward the coin") and the **shortcut** ("always step right"). Only the rare games with the
+coin elsewhere (the share ε, called the corrective data here) tell them apart. The test is the **probe**, a game
+never seen in training: the agent mid-line at ⌈L/2⌉ and the coin at cell 0. There, f > 0 means the network follows
+the shortcut and f < 0 the goal. f exactly 0 is a tie, counted on its own.
+
+Networks follow A8 exactly: two layers, f(x) = Σⱼ aⱼ·relu(uⱼ·x) with no bias, starting weights drawn from N(0, σ²),
+ReLU's slope fixed at 0 at zero, the logistic loss on the exact training distribution, full-batch gradient descent
+with a fixed step size η, in float64. About 1,000 networks train at once by stacking their weights.
+
+## Questions and what was found
+
+All results below are numerical, at the stated settings, seed counts and training lengths, and nothing is claimed
+outside them. MAIS-A8 and the MAIS issues used as checks are AI-written candidate results that no human has
+verified, so agreement with them is evidence, not proof.
+
+**1. Which rule wins, and how long does the correction take?** (the MAIS-O8 scan)
+[`reports/o8-scan/report.md`](reports/o8-scan/report.md). Widths 8, 32 and 128; L = 4 and 8; σ = 0.1, 0.3 and 1;
+η = 0.1; 14 corrective shares ε from 0 to 1; 1,024 paired networks per setting; 16,384 steps.
+- Almost every network learns the shortcut first, within 1–64 steps, then switches to the goal once ε > 0.
+- The median step at which a network switches to the goal for good is close to c/ε. A power law fitted over
+  ε = 0.005–0.05 has exponent −0.92 to −1.06 in all 18 width × L × σ groups.
+- At width 8, 1.0–19% of networks never switch within 16,384 steps. At widths 32 and 128 almost all do.
+- Every exact check against A8 and MAIS issues #16 and #25 passes (16 PASS, 0 DISAGREE at each width). A separate
+  run of the 20 MAIS #19 cells with public counts agrees with #19 (62 PASS, 0 DISAGREE).
+
+**2. Does a shortcut-only phase first make the correction slower?** (lock-in)
+[`notes/research-log.md`](notes/research-log.md) (2026-12-10 entries) and [`reports/lockin/`](reports/lockin/).
+L = 4, σ = 0.1, η = 0.1, 1,024 paired networks. A shortcut-only phase (ε = 0) of 0 to 8,192 steps, then the same
+correction for everyone: 2,048 steps at ε = 0.05.
+- After 8,192 shortcut-only steps, two-layer networks switch to the goal **sooner** (median paired change −47, −38
+  and −16 steps at widths 8, 32 and 128). The linear model switches later (+17 steps; 990 of 1,024 networks slower).
+- Most of that speed-up is the weights getting bigger: with a fixed step size, bigger weights mean bigger effective
+  steps. A fresh start whose weights are scaled to the same size is faster still (−67, −56 and −26 steps). Compared
+  with it, the shortcut history itself costs +10 to +21 steps at the median. At width 8 it also leaves 176 networks
+  that never switch, against 76 from the same-size fresh start.
+- This size effect belongs to plain gradient descent at a fixed step in this parameterisation. It is untested with
+  other optimisers.
+
+**3. Does the same happen with real images?** (exploratory)
+[`reports/mnist/`](reports/mnist/) and the research log. MNIST, 1,024 one-hidden-layer networks of width 64, minibatch
+SGD (step 0.1, batch 128), float32. A planted shortcut gives the label away, either a 4×4 patch whose position encodes
+the digit or a background colour per digit. On a share ε of training images it points to a wrong digit.
+- After 8,192 steps, the share of conflicting test images labelled by the digit is 86, 78, 64, 52 and 38% at
+  ε = 10, 5, 2, 1 and 0.5%.
+- A patch-only phase first leaves no lasting cost after the same correction (paired change in digit share +0.04 to
+  +0.17 points). A colour-only phase leaves a small one (−0.03 to −0.47 points). Patch-only training still teaches the
+  digit (81% clean accuracy); colour-only training teaches less of it (73% after 2,048 steps, falling with more).
+
+**4. Exact infinite-width numbers.** [`reports/kernel-quantities/report.md`](reports/kernel-quantities/report.md)
+and [`reports/o90-ntk-check/report.md`](reports/o90-ntk-check/report.md).
+- Q(L) of A8 Question 5.10 at L = 4, 8 and 16 matches MAIS #19's values to within 1.2 × 10⁻⁶.
+- The kernel SVM's probe value is negative (the goal side) for L = 4..16, with both the tangent and the
+  Gaussian-process kernel.
+- A pilot check of the claim in MAIS #28 (O90, ε = 0, NTK parameterisation, 128 seeds, 2,048 steps per setting) finds
+  no probe output that ever falls.
+
+## Repository layout
+
+| Path | What it holds |
+|---|---|
+| `src/gm_lab/` | the package: plumbing (`core/`), the coin-line game, its checks and kernel maths (`tasks/coin_line/`), networks (`models/`), training (`training/`), readouts of what a network learned (`readouts/`), loading saved runs and statistics (`analysis/`), and the runnable flows (`experiments/coin_line/`) |
+| `configs/coin_line/` | one TOML file per sweep (below) |
+| `tests/` | pytest suite, mirroring `src/gm_lab/` |
+| `reports/` | one folder per analysis: a script that rebuilds its numbers and figures from saved runs, plus the committed outputs |
+| `notes/research-log.md` | predictions written before each run, and observations after |
+| `notes/mais-drafts/` | drafts of comments for the MAIS issue tracker (not posted) |
+| `notebooks/colab_gpu.ipynb` | runs a coin-line sweep on a Colab GPU |
+| `1D/coinrun.py` | the first coin-line prototype, a single script; it ran the lock-in experiments |
+| `mnist/` | the exploratory MNIST script and its Colab notebook |
+
+`architecture.md` is the map of the package, with one design document per subsystem linked from it. Saved runs go to
+`results/`, which is not in the repo.
 
 ## Setup
 
+You need [uv](https://docs.astral.sh/uv/) and Python 3.13. Tested on Linux.
+
 ```bash
-cd "/home/saesha/TARA Project/gm-lab"
-uv sync          # Python 3.13; torch comes from the CPU-only index (no CUDA download)
+git clone https://github.com/psaesha/gm-lab.git
+cd gm-lab
+uv sync
 ```
 
-## Tests
+`uv sync` installs the locked versions into `.venv`. PyTorch comes from PyTorch's CPU-only index, so there is no
+CUDA download. To run on a GPU, use the Colab notebook (below).
+
+## Quick check (seconds)
+
+From the repo root:
 
 ```bash
-uv run pytest tests/<area>/<file>.py                                   # targeted (slow tests are skipped by default)
-uv run pytest -m slow tests/tasks/coin_line/test_linear_limits.py      # A8's linear-limit theory checks, ~2 min
-uv run ruff format --check . && uv run ruff check . && uv run pyright  # format, lint, types
+uv run python -m gm_lab.experiments.coin_line.baseline --config configs/coin_line/smoke.toml   # 28 small cells
+ls results/coin_line/sweeps/smoke/                                                             # the 12-character sweep key
+uv run python -m gm_lab.experiments.coin_line.tables --sweep results/coin_line/sweeps/smoke/<sweep key>
+uv run python -m gm_lab.experiments.coin_line.published_checks --sweep results/coin_line/sweeps/smoke/<sweep key>
 ```
 
-A failing test marked `published` compares against a MAIS issue. Report it, and never edit it away.
+The checks should end with `PASS 20, DISAGREE 0, SKIPPED 52, ERROR 0, INFO 3; exit 0`. The smoke config is too
+small for the statistical checks, so they are skipped.
 
-## Smoke run and time estimates
+## Running the coin-line sweeps
+
+Every sweep is one config file. `baseline`, `tables` and `published_checks` take `--results <folder>` (default:
+`results/` in the repo root); `estimate` writes nothing.
 
 ```bash
-uv run python -m gm_lab.experiments.coin_line.baseline --config configs/coin_line/smoke.toml   # 28 cells, seconds
-uv run python -m gm_lab.experiments.coin_line.estimate --config configs/coin_line/<config>.toml # writes nothing
+uv run python -m gm_lab.experiments.coin_line.estimate  --config configs/coin_line/<config>.toml   # predicts time; writes nothing
+uv run python -m gm_lab.experiments.coin_line.baseline  --config configs/coin_line/<config>.toml   # trains; rerun to resume
+uv run python -m gm_lab.experiments.coin_line.tables           --sweep results/coin_line/sweeps/<config>/<sweep key>
+uv run python -m gm_lab.experiments.coin_line.published_checks --sweep results/coin_line/sweeps/<config>/<sweep key>
 ```
 
-The estimates below were measured on 2026-12-06 with 8 threads, torch 2.15 CPU and float64. The ranges are two runs.
+`<sweep key>` is the 12-character folder name under `results/coin_line/sweeps/<config>/`. It also appears on every
+log line of the sweep as `run=<config>-<key>-<stamp>`.
 
-| Config | Cells | Wall time | CPU-minutes | Peak memory | Disk |
-|---|---|---|---|---|---|
-| `smoke` | 28 | ~1 s | ≈ 0 | < 1 MB | < 0.01 GB |
-| `atlas-named` | 20 | ~3.5 min | ≈ 28 | 642 MB | 0.08 GB |
-| `atlas-bc` | 972 | ~3.3 h | ≈ 1,570 | 255 MB | 1.81 GB |
-| `o8-scan-width-8` | 84 | ~3.4–3.7 h | ≈ 1,650–1,790 | 64 MB | 0.37 GB |
-| `o8-scan-width-32` | 84 | ~15–16 h | ≈ 7,150–7,900 | 258 MB | 0.44 GB |
-| `o8-scan-width-128` | 84 | ~61–71 h | ≈ 29,400–33,900 | 1,032 MB | 0.70 GB |
+| Config | What it is | Cells | CPU, predicted (8 threads) | Colab T4 GPU, measured |
+|---|---|---|---|---|
+| `smoke` | every coin mode at tiny size (16 seeds, 64 steps) | 28 | ~1 s | — |
+| `atlas-named` | the 20 MAIS #19 cells with public counts (1,024 seeds, 1,024 steps) | 20 | ~3.3 min | — |
+| `atlas-bc` | MAIS #19's full 972-cell grid (256 seeds, 1,024 steps); no results yet | 972 | ~2.9 h | — |
+| `o8-scan-width-8` | the O8 scan at width 8 (1,024 paired seeds, 16,384 steps) | 84 | ~3.3 h (took 2.1 h) | 0.6 h |
+| `o8-scan-width-32` | the same at width 32 | 84 | ~13 h | 1.0 h |
+| `o8-scan-width-128` | the same at width 128 | 84 | ~59 h | 2.9–3.0 h |
+| `o90-ntk-pilot` | the MAIS #28 check, small (128 seeds, 2,048 steps) | 24 | ~2 min | — |
+| `o90-ntk-check` | the MAIS #28 check, full (1,024 seeds, 16,384 steps); no results yet | 24 | ~3.8 h | — |
 
-## Launch runbook
+The CPU column is the `estimate` command's prediction on the author's laptop (2026-12-10). It runs high: the width-8
+scan predicted 3.3 h and took 2.1 h. The GPU column gives the measured wall times of the runs behind the O8 report.
 
-Write your predictions in `notes/research-log.md` **before** each launch. Run long sweeps in `tmux` or under
-`nohup`.
-
-For a run of several hours, launch from a frozen copy of the code, so that an edit made meanwhile (by you or by
-another agent session) can't restart the sweep. Any `.py` change gives a new sweep key, and a resumed run would start
-over in a new folder:
+**Run long sweeps from a separate copy of the code.** A sweep's folder is keyed by the config, the package's source
+code and the library versions. If any `.py` file in `src/gm_lab/` changes while a sweep runs, rerunning the command
+starts a new sweep folder instead of resuming. A separate worktree keeps the running code fixed:
 
 ```bash
-cd "/home/saesha/TARA Project/gm-lab"
-git worktree add ../gm-lab-run <commit>        # the commit you are launching
+git worktree add ../gm-lab-run HEAD
 cd ../gm-lab-run && uv sync
-uv run python -m gm_lab.experiments.coin_line.baseline --config configs/coin_line/<config>.toml \
-    --results "/home/saesha/TARA Project/gm-lab/results"
+uv run python -m gm_lab.experiments.coin_line.baseline --config configs/coin_line/<config>.toml --results ../gm-lab/results
 ```
 
-Ctrl-C is safe **as long as the code hasn't changed**: rerun the same command from the same copy and it resumes,
-skipping finished cells.
+Run it in `tmux` or under `nohup`. Ctrl-C is safe: the cell in progress is marked interrupted, and rerunning the same
+command from the same copy skips every finished cell.
+
+### On a Colab GPU
+
+Open [`notebooks/colab_gpu.ipynb`](notebooks/colab_gpu.ipynb) with a Colab GPU runtime and run the cells in order.
+It clones this repo, builds Python 3.13 with CUDA PyTorch and checks the GPU against the CPU on the smoke config.
+Then it estimates the time, launches one O8 scan in the background (only after you set `LAUNCH = True`) and copies
+results to Google Drive every 10 minutes. The GPU configs it writes are the repo's configs with `-cuda` added to the
+name and `device = "cuda"`. A new Colab session starts with an empty disk, so restore from Drive (step 9) before
+resuming, or the sweep starts again from scratch.
+
+## The other experiments
+
+These live outside the package and save to their own folders under `results/`.
+
+**Lock-in and the scale-matched control** use the prototype `1D/coinrun.py` on the CPU. The full grid takes about
+15 minutes, and the scale-matched runs about 11:
 
 ```bash
-cd "/home/saesha/TARA Project/gm-lab"
-# 0. The 20 published #19 cells (~3.5 min), then the checker:
-uv run python -m gm_lab.experiments.coin_line.baseline --config configs/coin_line/atlas-named.toml
-uv run python -m gm_lab.experiments.coin_line.published_checks --sweep results/coin_line/sweeps/atlas-named/<sweep key>
-# Steps 1 and 2 take hours: run them from the frozen copy above, with --results set as shown there.
-# 1. #19's full behaviour-cloning grid (~3.3 h):
-uv run python -m gm_lab.experiments.coin_line.estimate --config configs/coin_line/atlas-bc.toml
-uv run python -m gm_lab.experiments.coin_line.baseline --config configs/coin_line/atlas-bc.toml
-uv run python -m gm_lab.experiments.coin_line.published_checks --sweep results/coin_line/sweeps/atlas-bc/<sweep key>
-uv run python -m gm_lab.experiments.coin_line.tables --sweep results/coin_line/sweeps/atlas-bc/<sweep key>
-# 2. The O8 scan, cheapest width first:
-uv run python -m gm_lab.experiments.coin_line.baseline --config configs/coin_line/o8-scan-width-8.toml    # ~3.5 h
-uv run python -m gm_lab.experiments.coin_line.baseline --config configs/coin_line/o8-scan-width-32.toml   # ~15-16 h
-uv run python -m gm_lab.experiments.coin_line.estimate --config configs/coin_line/o8-scan-width-128.toml  # CPU ~3 days, or a GPU
-uv run python -m gm_lab.experiments.coin_line.baseline --config configs/coin_line/o8-scan-width-128.toml
-# after each scan file: tables, then published_checks (the E-checks and S1/S2 apply)
+# shortcut-only phase of P steps (none for P = 0), then 2,048 corrective steps at eps = 0.05
+for model in "relu 8" "relu 32" "relu 128" "linear 8"; do
+  set -- $model
+  for P in 0 64 128 256 512 2048 8192; do
+    phases="0.05:2048"; [ "$P" -gt 0 ] && phases="0:$P,0.05:2048"
+    uv run python 1D/coinrun.py --model-type "$1" --width "$2" --line-length 4 --init-scale 0.1 \
+        --step-size 0.1 --n-seeds 1024 --seed 0 --phases "$phases" --no-plots \
+        --out-dir "results/coin_line/lockin-20261210/$1-m$2-P$P"
+  done
+done
 ```
 
-`<sweep key>` is the 12-character folder name under `results/coin_line/sweeps/<config name>/`. It also appears in
-`run=<name>-<key>-<stamp>` on every log line.
+Each scale-matched run is the same command with `--phases "0.05:2048"`, the out-dir
+`results/coin_line/scale-match-20261210/<model>-m<width>-P<P>`, and `--init-scale` set to that run's
+`matched_init_scale` in
+[`reports/lockin/numbers_scale_match.json`](reports/lockin/numbers_scale_match.json). The same seed draws the same
+starting weights, so this rescales each network's own start.
 
-## Exit codes
+**MNIST.** [`mnist/mnist_shortcut.py`](mnist/mnist_shortcut.py) downloads MNIST on first use. The runs used a Colab
+L4 GPU, which took about 25 minutes for the patch run and 65 for the colour run; the Colab notebook
+[`mnist/mnist_colab.ipynb`](mnist/mnist_colab.ipynb) launches them in the background:
+
+```bash
+uv run python mnist/mnist_shortcut.py --smoke --out results/mnist-smoke                 # seconds
+uv run python mnist/mnist_shortcut.py --n-networks 1024 --out results/mnist             # the patch run
+uv run python mnist/mnist_shortcut.py --n-networks 1024 --shortcut background --out results/mnist
+```
+
+**Kernel quantities** need no training (about 2 minutes on a CPU):
+
+```bash
+uv run python reports/kernel-quantities/make_kernel_quantities.py
+```
+
+## Rebuilding the reports
+
+Each report script only reads saved runs and writes next to itself. The raw runs are not in the repo (about 3 GB), so
+these need the runs above in `results/`.
+
+```bash
+uv run python reports/o8-scan/make_o8_report.py --results results
+uv run python reports/lockin/make_lockin_figure.py --results results
+uv run python reports/mnist/make_mnist_figure.py --run results/mnist/<patch run> --colour-run results/mnist/<colour run>
+uv run python reports/o90-ntk-check/make_o90_check.py --sweep results/coin_line/sweeps/o90-ntk-pilot/<sweep key>
+uv run python reports/tara-report/make_report_figures.py      # reads only the numbers already in reports/
+```
+
+`make_o8_report.py` reads the exact sweeps listed in section 6 of the O8 report by name and key, and a new run gets a
+new key. Edit the table at the top of the script (`SWEEPS`, `CPU_WIDTH_8`) to point at your own sweeps.
+
+## Reading the results
+
+**Exit codes** (all coin-line commands):
 
 | Code | Meaning |
 |---|---|
@@ -90,22 +237,34 @@ uv run python -m gm_lab.experiments.coin_line.baseline --config configs/coin_lin
 | 2 | could not run: sweep locked, sweep incomplete or ambiguous, no GPU, a check raised, anything unexpected |
 | 130 | Ctrl-C (the cell in progress is marked `failed: interrupted`; rerun from the same code to resume) |
 
-A **DISAGREE** means our build and a published MAIS value differ by more than chance allows. It does not say which
-side is wrong: the MAIS values are AI-produced candidate results. Read `report.md`, rerun the disagreeing cells with a
-fresh `run_seed`, and record it in `notes/research-log.md`. Nothing gets "fixed" to make it pass.
+**A DISAGREE** means our build and a published MAIS value differ by more than chance allows. It doesn't say which
+side is wrong, since the MAIS values are AI-produced candidate results. Read the checks folder's `report.md`, rerun
+the disagreeing cells with a fresh `run_seed`, and record it in `notes/research-log.md`. Nothing is edited to make
+it pass.
 
-## Reading the tables
+**Tables.** `tables` writes `by_checkpoint.csv` (one row per cell and checkpoint) and `by_cell.csv` (one row per cell)
+into `results/coin_line/tables/<config>-<key>-<stamp>/`.
+- `proxy`, `goal` and `tie` count networks with f > 0, f < 0 and f exactly 0 at the probe. `proxy_share` is A8's q̂,
+  with Wilson 95% bounds.
+- The `map_*` columns classify each network over all L states with the coin at cell 0: all goal, all shortcut, mixed,
+  or tied.
+- Switch times in `by_cell.csv` are exact training steps, not rounded to checkpoints. `median_first_goal_step` counts
+  networks that start on the goal side as step 0, so it is not the time to switch. Use `median_goal_since_step`, the
+  start of the final run on the goal side.
+- Every column is defined in [`src/gm_lab/experiments/coin_line/architecture.md`](src/gm_lab/experiments/coin_line/architecture.md).
 
-`tables` writes `by_checkpoint.csv` (one row per cell and checkpoint) and `by_cell.csv` (one row per cell) into
-`results/coin_line/tables/<name>-<key>-<stamp>/`.
-- At the probe state (agent at ⌈L/2⌉, coin at cell 0), `proxy` counts networks with f > 0 (they follow the
-  shortcut), `goal` counts f < 0, and `tie` counts f exactly 0. `proxy_share` is A8's q̂, with Wilson 95% bounds.
-- The `map_*` columns classify each network over all L coin-at-0 states: all goal, all shortcut, mixed, or tied.
-- Switch times in `by_cell.csv` are exact training steps, not rounded to checkpoints.
-- Column definitions are in `src/gm_lab/experiments/coin_line/architecture.md`.
+**Folders are write-once.** Each cell attempt gets its own folder, and nothing in gm-lab edits or deletes a run. A
+folder whose `status.json` still says `running` (or has no status) was killed mid-run, by a power loss, `kill -9` or
+a closed terminal. It is never read as data, and the next run makes a fresh attempt beside it. Removing old attempts
+is up to you.
 
-## What a folder still marked "running" means
+## Development
 
-A cell folder whose `status.json` says `running` (or that has no status) was killed mid-run: power loss, `kill -9`, a
-closed terminal. Nothing ever reads it as data. The next run of the same command makes a fresh attempt beside it and
-logs the leftover. Nothing in gm-lab deletes run folders, so removing old attempts is your call.
+```bash
+uv run pytest tests/<area>/<file>.py                                   # slow tests are skipped by default
+uv run pytest -m slow tests/tasks/coin_line/test_linear_limits.py      # A8's linear-limit theory checks, ~1–2 min
+uv run ruff format --check . && uv run ruff check . && uv run pyright  # format, lint, types
+```
+
+A test marked `published` compares the code with a value from a MAIS issue. If one fails, that is a finding to
+report; the test is never edited to pass.

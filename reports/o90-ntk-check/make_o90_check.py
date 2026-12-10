@@ -113,7 +113,8 @@ def report_text(sweep_dir: Path, rows: list[dict[str, object]]) -> str:
     lines = [
         "# MAIS #28 check (MAIS-O90, ε = 0, NTK parameterization)",
         "",
-        f"Sweep: `{sweep_dir}`. Numerical, not proved; #28 is unscreened.",
+        f"Sweep: `{sweep_dir.parent.name}/{sweep_dir.name}` (under `results/coin_line/sweeps/`). "
+        "Numerical, not proved; #28 is unscreened.",
         "",
         "| L | NTK width | NTK step | NTK time | largest probe fall | shortcut share ever falls "
         "| shortcut share at end | #28 bound 1 − (15/16)^m | with all-positive unit "

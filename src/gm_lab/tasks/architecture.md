@@ -4,10 +4,9 @@
 
 One package per task. Each one holds the task's game or data, the config schema for its sweeps, the published values
 it is checked against, and the task-specific steps its experiment flows call. Today there is one task, the
-**coin line** of MAIS-A8 (`MAIS/agendas/A8/MAIS-A8.tex:114-182`), in `tasks/coin_line/`. Its game is used by the
+**coin line** of MAIS-A8 (MAIS repo, `agendas/A8/MAIS-A8.tex:114-182`), in `tasks/coin_line/`. Its game is used by the
 coin-line flows in `experiments/coin_line/` (see `../experiments/coin_line/architecture.md`). Its helpers build on
-`core/` (configs, seeds, run folders), `models/`, `training/`, `readouts/` and `analysis/`. The package replaced the
-single file `tasks/coin_line.py` that the manual first named.
+`core/` (configs, seeds, run folders), `models/`, `training/`, `readouts/` and `analysis/`.
 
 ## Submodule map
 
@@ -88,7 +87,8 @@ Only typed values from the config reader reach here. A hostile setting (ε outsi
 weights not summing to 1, coin at cell 0) is refused.
 
 ### Outside-systems contract
-MAIS: no contract change — read-only. The definitions follow `MAIS/agendas/A8/MAIS-A8.tex` as cloned.
+MAIS: no contract change — read-only. The definitions follow `agendas/A8/MAIS-A8.tex` in the MAIS repo (commit
+`8f6a4a6`, 2026-11-26). Line numbers cited in this doc refer to that file.
 
 ### Tests
 - **Layer 1:** n/a here — the platform facts the game relies on (exact decimals in TOML, float64) are in
@@ -199,7 +199,7 @@ The game is deterministic, and nothing in `tasks/` draws randomness except throu
   all-positive at the end. A few networks with such a unit were still below zero but rising.
 - **Published checks** are listed above. On the smoke sweep (2026-12-06), E1–E5 PASS and the S-lines either PASS or
   are SKIPPED for want of cells.
-- **Prototype cross-check (2026-12-06, phase 3).** The user's prototype `1D/coinrun.py` was the one-time oracle.
+- **Prototype cross-check (2026-12-06).** The prototype `1D/coinrun.py` was the one-time oracle.
   - Datasets: identical states, order, labels and weights at L ∈ {4, 8} for ε ∈ {0, 1/20, ½, 1}.
   - Training (width 8, 16 seeds, L = 8, ε = 1/20, η = 0.1, 200 steps, same start): the two differ by up to 1.68e−9
     relative. Not edited away. The cause is that the prototype's `F.softplus` uses torch's default threshold of 20.
@@ -207,9 +207,9 @@ The game is deterministic, and nothing in `tasks/` draws randomness except throu
     and ~37 is off by up to e⁻²⁰ ≈ 2e−9. With the threshold lifted, the two agree to 7.4e−15.
   - The package follows A8's exact loss. The prototype's loss is A8's up to e⁻²⁰. Neither file was changed.
 - **What a disagreement means:** the published values are AI-produced candidate results. A DISAGREE says our build
-  and theirs differ by more than chance allows, not which side is wrong. It is reported to the user, and nothing is
-  edited to make it pass (`engineering/rules/coin-line.md`).
+  and theirs differ by more than chance allows, not which side is wrong. It is reported as a finding, and nothing is
+  edited to make it pass.
 
 ## Limitations & future work
-- The RL corrective phase (MAIS #35's exact-return ascent) and any second task (MNIST with a planted shortcut) are not
-  built yet. Each would be a sibling package here.
+- The RL corrective phase (MAIS #35's exact-return ascent) is not built. MNIST with a planted shortcut exists only as
+  the exploratory script `mnist/mnist_shortcut.py`, outside the package. Either would be a sibling package here.

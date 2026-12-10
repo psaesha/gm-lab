@@ -83,7 +83,10 @@ Paired median change in switch time against no prefix, at P = 8,192 (same networ
 | width 8 | −47 | −67 | +21 (553 slower, 290 faster) | 176 vs 76 |
 | width 32 | −38 | −56 | +17 | 0 vs 0 |
 | width 128 | −16 | −26 | +10 | 0 vs 0 |
-| linear | +17 | +16 | −1 (about even) | 0 vs 0 |
+| linear | +17 | +16 | +1 (about even: 512 slower, 506 faster) | 0 vs 0 |
+
+(Corrected 2026-12-10: the linear row's paired difference first read −1. `reports/lockin/numbers_scale_match.json`
+gives +1.)
 
 - The size prediction holds, and more than fully: a same-size fresh start is faster than the run after
   the prefix at every width and every P. The prediction's "within about a quarter" was wrong in the
