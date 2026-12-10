@@ -11,17 +11,12 @@ always at the end of the level learned "run right" instead of "get the coin".
 
 ## The game
 
-```
-cell:              0   1   2   3   4
-most games:        ·   A   ·   ·   C     goal and shortcut both say "step right"
-rare games (ε):    ·   ·   C   ·   A     only the goal says "step left"
-test:              C   ·   A   ·   ·     the goal says "step left", the shortcut "step right"
-```
+![The coin line: in most training games the coin is at the right end and both rules say step right; in a share ε the coin is elsewhere and only the goal steps toward it; the test puts the coin in cell 0](docs/figures/coin_line.png)
 
-A is the agent and C the coin. The network sees (1, agent's cell, coin's cell) and outputs one number: above zero
-means "step right", below zero "step left". In a share ε of training games the coin is not at the right end. It is
-never at cell 0, so the test game is never seen in training. The networks have two layers and are trained with plain
-gradient descent, about 1,000 at once, exactly as A8 specifies.
+The blue dot is the agent and the gold dot the coin. The figure uses A8's word "proxy" for the shortcut. The network
+sees (1, agent's cell, coin's cell) and outputs one number: above zero means "step right", below zero "step left".
+The coin is never in cell 0 during training, so the test game is new. The networks have two layers and are trained
+with plain gradient descent, about 1,000 at once, exactly as A8 specifies.
 
 ## What we found
 
@@ -72,7 +67,7 @@ The smoke run takes seconds. Full sweeps, the GPU notebook, the other experiment
 | `configs/coin_line/` | one file per sweep |
 | `reports/` | one folder per analysis: a script that rebuilds its numbers and figures from saved runs, and the outputs |
 | `notes/` | the research log, and drafts of comments for the MAIS issue tracker (not posted) |
-| `notebooks/`, `docs/` | the Colab GPU notebook; how to run everything |
+| `notebooks/`, `docs/` | the Colab GPU notebook; how to run everything, and the coin-line picture |
 | `1D/`, `mnist/` | the first prototype (it ran the lock-in experiments), and the MNIST experiment |
 
 ## References
