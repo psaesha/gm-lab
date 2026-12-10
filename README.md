@@ -352,3 +352,10 @@ was read at commit
   errors clustered by seed (#19's grid aggregates).
 
 Software: PyTorch, NumPy, SciPy and matplotlib, at the versions locked in `uv.lock`.
+
+## License
+
+gm-lab is released under the [MIT License](LICENSE). The MAIS material it cites, including the published values it
+checks against, is under [CC BY 4.0](https://github.com/Math-for-AI-Safety/MAIS/blob/main/LICENSE) and belongs to its
+authors (see References). MNIST is downloaded from its public mirrors when the script first runs; the dataset is not
+part of this repo.

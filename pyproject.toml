@@ -3,6 +3,8 @@ name = "gm-lab"
 version = "0.1.0"
 description = "Goal misgeneralisation experiments on the MAIS-A8 coin line: which rule a network learns when a shortcut fits the training data, and how fast rare corrective data fixes it."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "psaesha", email = "saesha.parekh@gmail.com" }
 ]
