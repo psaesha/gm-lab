@@ -1,0 +1,54 @@
+# MAIS-O90 / MAIS #28 check (the user's go-ahead, 2026-12-10): zero diversity in the NTK parameterization.
+# NTK training at width m, unit-variance start, step η is exactly A8 training at init scale m^(-1/4)
+# and step η/√m (kernel_theory.ntk_as_a8, tested), so each width gets its own block:
+#   m = 1: σ = 1, steps η · 1;  m = 16: σ = 1/2, η/4;  m = 81: σ = 1/3, η/9;  m = 256: σ = 1/4, η/16.
+# The NTK step sizes are η = 0.1, 1 and 10.
+schema = 1
+name = "o90-ntk-check"
+description = "O90 / #28 check at ε = 0 in the NTK parameterization: L 4/8, NTK widths 1/16/81/256 at NTK steps 0.1/1/10; 1,024 paired seeds; 16,384 steps."
+
+[seeds]
+run_seed = 90
+n_seeds = 1024
+paired = true
+
+[model]
+kind = "two_layer_relu"
+encoding = "absolute"
+
+[training]
+n_steps = 16384
+checkpoints = "doubling"
+
+[runtime]
+device = "cpu"
+dtype = "float64"
+threads = 8
+
+[[grid]]
+line_length = [4, 8]
+width = [1]
+init_scale = [1]
+step_size = ["1/10", 1, 10]
+coin = [ { mode = "a8_epsilon", epsilon = 0 } ]
+
+[[grid]]
+line_length = [4, 8]
+width = [16]
+init_scale = ["1/2"]
+step_size = ["1/40", "1/4", "5/2"]
+coin = [ { mode = "a8_epsilon", epsilon = 0 } ]
+
+[[grid]]
+line_length = [4, 8]
+width = [81]
+init_scale = ["1/3"]
+step_size = ["1/90", "1/9", "10/9"]
+coin = [ { mode = "a8_epsilon", epsilon = 0 } ]
+
+[[grid]]
+line_length = [4, 8]
+width = [256]
+init_scale = ["1/4"]
+step_size = ["1/160", "1/16", "5/8"]
+coin = [ { mode = "a8_epsilon", epsilon = 0 } ]

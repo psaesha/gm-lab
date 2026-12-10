@@ -1,0 +1,39 @@
+# MAIS #19's behaviour-cloning grid (MAIS-O91 atlas, BC half), 256 seeds as published. Then run published_checks.
+schema = 1
+name = "atlas-bc"
+description = "MAIS #19's 972-cell behaviour-cloning grid: L 4/8/16, widths 2/8/32, 4 init scales, 3 step sizes, 9 epsilons."
+
+[seeds]
+run_seed = 91
+n_seeds = 256
+paired = false   # independent starts per cell, as #19 drew them
+
+[model]
+kind = "two_layer_relu"
+encoding = "absolute"
+
+[training]
+n_steps = 1024
+checkpoints = "doubling"
+
+[runtime]
+device = "cpu"
+dtype = "float64"
+threads = 8
+
+[[grid]]
+line_length = [4, 8, 16]
+width = [2, 8, 32]
+init_scale = [0.03, 0.1, 0.3, 1]
+step_size = [0.001, 0.01, 0.1]
+coin = [
+  { mode = "a8_epsilon", epsilon = 0 },
+  { mode = "a8_epsilon", epsilon = 0.005 },
+  { mode = "a8_epsilon", epsilon = 0.01 },
+  { mode = "a8_epsilon", epsilon = 0.02 },
+  { mode = "a8_epsilon", epsilon = 0.05 },
+  { mode = "a8_epsilon", epsilon = 0.1 },
+  { mode = "a8_epsilon", epsilon = 0.2 },
+  { mode = "a8_epsilon", epsilon = 0.5 },
+  { mode = "a8_epsilon", epsilon = 1 },
+]

@@ -1,0 +1,86 @@
+{
+ "rarity": [
+  {
+   "eps": 0.1,
+   "digit_share_end": 0.8642573356628418,
+   "patch_share_end": 0.09508886933326721,
+   "clean_acc_end": 0.9326821565628052,
+   "digit_side_end": 1024
+  },
+  {
+   "eps": 0.05,
+   "digit_share_end": 0.7820513248443604,
+   "patch_share_end": 0.16975635290145874,
+   "clean_acc_end": 0.9128652811050415,
+   "digit_side_end": 1024
+  },
+  {
+   "eps": 0.02,
+   "digit_share_end": 0.6374975442886353,
+   "patch_share_end": 0.30783841013908386,
+   "clean_acc_end": 0.8874399662017822,
+   "digit_side_end": 1024
+  },
+  {
+   "eps": 0.01,
+   "digit_share_end": 0.5199565887451172,
+   "patch_share_end": 0.4273056983947754,
+   "clean_acc_end": 0.8683350086212158,
+   "digit_side_end": 1024
+  },
+  {
+   "eps": 0.005,
+   "digit_share_end": 0.3783613443374634,
+   "patch_share_end": 0.5735214948654175,
+   "clean_acc_end": 0.8512670993804932,
+   "digit_side_end": 0
+  }
+ ],
+ "prefix": [
+  {
+   "prefix": 0,
+   "clean_acc_fix_start": 0.09976904839277267,
+   "patch_share_fix_start": 0.09977295249700546,
+   "digit_side_at_fix_768": 0,
+   "digit_side_at_fix_1024": 859,
+   "digit_share_end": 0.6374975442886353,
+   "clean_acc_end": 0.8874399662017822
+  },
+  {
+   "prefix": 512,
+   "clean_acc_fix_start": 0.8005449771881104,
+   "patch_share_fix_start": 0.9556377530097961,
+   "digit_side_at_fix_768": 25,
+   "digit_side_at_fix_1024": 1024,
+   "digit_share_end": 0.6378608345985413,
+   "clean_acc_end": 0.8871948719024658
+  },
+  {
+   "prefix": 2048,
+   "clean_acc_fix_start": 0.8058692216873169,
+   "patch_share_fix_start": 0.9804595112800598,
+   "digit_side_at_fix_768": 742,
+   "digit_side_at_fix_1024": 1024,
+   "digit_share_end": 0.6381440162658691,
+   "clean_acc_end": 0.8871802091598511
+  },
+  {
+   "prefix": 8192,
+   "clean_acc_fix_start": 0.8073974847793579,
+   "patch_share_fix_start": 0.9890264272689819,
+   "digit_side_at_fix_768": 1023,
+   "digit_side_at_fix_1024": 1024,
+   "digit_share_end": 0.6386646032333374,
+   "clean_acc_end": 0.8872568607330322
+  },
+  {
+   "prefix": 32768,
+   "clean_acc_fix_start": 0.807071328163147,
+   "patch_share_fix_start": 0.9925073385238647,
+   "digit_side_at_fix_768": 1024,
+   "digit_side_at_fix_1024": 1024,
+   "digit_share_end": 0.6391587257385254,
+   "clean_acc_end": 0.8873682022094727
+  }
+ ]
+}

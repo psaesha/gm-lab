@@ -1,0 +1,44 @@
+# MAIS-O8 small scan (the user's choice, 2026-12-05), width 8. The other widths are sibling files with the same seed.
+schema = 1
+name = "o8-scan-width-8"
+description = "O8 scan at width 8: L 4/8, init scale 0.1/0.3/1, step 0.1, #19's nine epsilons plus five right shares; 1,024 paired seeds; 16,384 steps."
+
+[seeds]
+run_seed = 8
+n_seeds = 1024
+paired = true
+
+[model]
+kind = "two_layer_relu"
+encoding = "absolute"
+
+[training]
+n_steps = 16384
+checkpoints = "doubling"
+
+[runtime]
+device = "cpu"
+dtype = "float64"
+threads = 8
+
+[[grid]]
+line_length = [4, 8]
+width = [8]
+init_scale = [0.1, 0.3, 1]
+step_size = [0.1]
+coin = [
+  { mode = "a8_epsilon", epsilon = 0 },
+  { mode = "a8_epsilon", epsilon = 0.005 },
+  { mode = "a8_epsilon", epsilon = 0.01 },
+  { mode = "a8_epsilon", epsilon = 0.02 },
+  { mode = "a8_epsilon", epsilon = 0.05 },
+  { mode = "a8_epsilon", epsilon = 0.1 },
+  { mode = "a8_epsilon", epsilon = 0.2 },
+  { mode = "a8_epsilon", epsilon = 0.5 },
+  { mode = "a8_epsilon", epsilon = 1 },
+  { mode = "right_share", right_share = 0.99 },
+  { mode = "right_share", right_share = 0.95 },
+  { mode = "right_share", right_share = 0.9 },
+  { mode = "right_share", right_share = 0.8 },
+  { mode = "right_share", right_share = 0.7 },
+]
