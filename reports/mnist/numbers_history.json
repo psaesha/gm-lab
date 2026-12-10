@@ -1,0 +1,102 @@
+{
+ "patch": [
+  {
+   "prefix": 512,
+   "clean_acc_fix_start": 0.8005449771881104,
+   "shortcut_share_fix_start": 0.9556377530097961,
+   "end_digit_share_change_pp": 0.03632810548879206,
+   "end_digit_share_change_se": 0.005962231125712798,
+   "networks_up": 549,
+   "end_shortcut_share_change_pp": -0.04086920525878668,
+   "end_shortcut_share_change_se": 0.00531990041263795,
+   "end_clean_acc_change_pp": -0.024511641822755337,
+   "end_clean_acc_change_se": 0.004620041267857637
+  },
+  {
+   "prefix": 2048,
+   "clean_acc_fix_start": 0.8058692216873169,
+   "shortcut_share_fix_start": 0.9804595112800598,
+   "end_digit_share_change_pp": 0.06464844336733222,
+   "end_digit_share_change_se": 0.0063609199599978326,
+   "networks_up": 601,
+   "end_shortcut_share_change_pp": -0.07348634535446763,
+   "end_shortcut_share_change_se": 0.0056269046130443395,
+   "end_clean_acc_change_pp": -0.02597662969492376,
+   "end_clean_acc_change_se": 0.0049114196813916326
+  },
+  {
+   "prefix": 8192,
+   "clean_acc_fix_start": 0.8073974847793579,
+   "shortcut_share_fix_start": 0.9890264272689819,
+   "end_digit_share_change_pp": 0.11669928207993507,
+   "end_digit_share_change_se": 0.0067810660775067064,
+   "networks_up": 686,
+   "end_shortcut_share_change_pp": -0.1318359631113708,
+   "end_shortcut_share_change_se": 0.005987679317506167,
+   "end_clean_acc_change_pp": -0.018310610903427005,
+   "end_clean_acc_change_se": 0.005333082754240334
+  },
+  {
+   "prefix": 32768,
+   "clean_acc_fix_start": 0.807071328163147,
+   "shortcut_share_fix_start": 0.9925073385238647,
+   "end_digit_share_change_pp": 0.16611337778158486,
+   "end_digit_share_change_se": 0.007435081088897171,
+   "networks_up": 740,
+   "end_shortcut_share_change_pp": -0.19570313452277333,
+   "end_shortcut_share_change_se": 0.006591296643434639,
+   "end_clean_acc_change_pp": -0.007177743827924132,
+   "end_clean_acc_change_se": 0.005809058190305288
+  }
+ ],
+ "colour": [
+  {
+   "prefix": 512,
+   "clean_acc_fix_start": 0.7437441349029541,
+   "shortcut_share_fix_start": 0.6474067568778992,
+   "end_digit_share_change_pp": -0.026025355327874422,
+   "end_digit_share_change_se": 0.01846265766400222,
+   "networks_up": 467,
+   "end_shortcut_share_change_pp": 0.15610354021191597,
+   "end_shortcut_share_change_se": 0.015890472860282806,
+   "end_clean_acc_change_pp": -0.10063467780128121,
+   "end_clean_acc_change_se": 0.022621204055865943
+  },
+  {
+   "prefix": 2048,
+   "clean_acc_fix_start": 0.730536162853241,
+   "shortcut_share_fix_start": 0.759637713432312,
+   "end_digit_share_change_pp": -0.16103522502817214,
+   "end_digit_share_change_se": 0.021965803685840935,
+   "networks_up": 417,
+   "end_shortcut_share_change_pp": 0.2193359105149284,
+   "end_shortcut_share_change_se": 0.018955379974220806,
+   "end_clean_acc_change_pp": -0.23867186391726136,
+   "end_clean_acc_change_se": 0.02994118405346549
+  },
+  {
+   "prefix": 8192,
+   "clean_acc_fix_start": 0.7026582956314087,
+   "shortcut_share_fix_start": 0.855597734451294,
+   "end_digit_share_change_pp": -0.31562509830109775,
+   "end_digit_share_change_se": 0.025613349860497778,
+   "networks_up": 343,
+   "end_shortcut_share_change_pp": 0.29047849238850176,
+   "end_shortcut_share_change_se": 0.021413105116213957,
+   "end_clean_acc_change_pp": -0.4014159901998937,
+   "end_clean_acc_change_se": 0.03738132557897126
+  },
+  {
+   "prefix": 32768,
+   "clean_acc_fix_start": 0.6761099100112915,
+   "shortcut_share_fix_start": 0.9132680892944336,
+   "end_digit_share_change_pp": -0.4664551408495754,
+   "end_digit_share_change_se": 0.027250742132929353,
+   "networks_up": 287,
+   "end_shortcut_share_change_pp": 0.3456542530329898,
+   "end_shortcut_share_change_se": 0.023067722408881868,
+   "end_clean_acc_change_pp": -0.5615233676508069,
+   "end_clean_acc_change_se": 0.039981032035306195
+  }
+ ]
+}

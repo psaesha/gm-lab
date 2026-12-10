@@ -1,0 +1,450 @@
+[
+ {
+  "model": "relu-m8",
+  "prefix": 0,
+  "n_networks": 1024,
+  "never_switch": 166,
+  "switch_q25_median_q75": [
+   113.0,
+   133.0,
+   173.75
+  ],
+  "paired_median_change": 0.0,
+  "paired_slower": 0,
+  "paired_faster": 0,
+  "newly_never_switch_vs_p0": 0,
+  "newly_switch_vs_p0": 0
+ },
+ {
+  "model": "relu-m8",
+  "prefix": 64,
+  "n_networks": 1024,
+  "never_switch": 169,
+  "switch_q25_median_q75": [
+   92.0,
+   113.0,
+   152.5
+  ],
+  "paired_median_change": -21.0,
+  "paired_slower": 70,
+  "paired_faster": 778,
+  "newly_never_switch_vs_p0": 4,
+  "newly_switch_vs_p0": 1
+ },
+ {
+  "model": "relu-m8",
+  "prefix": 128,
+  "n_networks": 1024,
+  "never_switch": 169,
+  "switch_q25_median_q75": [
+   87.0,
+   108.0,
+   147.0
+  ],
+  "paired_median_change": -26.0,
+  "paired_slower": 72,
+  "paired_faster": 777,
+  "newly_never_switch_vs_p0": 4,
+  "newly_switch_vs_p0": 1
+ },
+ {
+  "model": "relu-m8",
+  "prefix": 256,
+  "n_networks": 1024,
+  "never_switch": 169,
+  "switch_q25_median_q75": [
+   82.5,
+   103.0,
+   142.0
+  ],
+  "paired_median_change": -30.0,
+  "paired_slower": 73,
+  "paired_faster": 777,
+  "newly_never_switch_vs_p0": 4,
+  "newly_switch_vs_p0": 1
+ },
+ {
+  "model": "relu-m8",
+  "prefix": 512,
+  "n_networks": 1024,
+  "never_switch": 170,
+  "switch_q25_median_q75": [
+   78.25,
+   98.0,
+   136.0
+  ],
+  "paired_median_change": -35.0,
+  "paired_slower": 73,
+  "paired_faster": 775,
+  "newly_never_switch_vs_p0": 5,
+  "newly_switch_vs_p0": 1
+ },
+ {
+  "model": "relu-m8",
+  "prefix": 2048,
+  "n_networks": 1024,
+  "never_switch": 172,
+  "switch_q25_median_q75": [
+   72.0,
+   89.0,
+   124.25
+  ],
+  "paired_median_change": -42.0,
+  "paired_slower": 70,
+  "paired_faster": 778,
+  "newly_never_switch_vs_p0": 6,
+  "newly_switch_vs_p0": 0
+ },
+ {
+  "model": "relu-m8",
+  "prefix": 8192,
+  "n_networks": 1024,
+  "never_switch": 176,
+  "switch_q25_median_q75": [
+   69.0,
+   83.0,
+   115.25
+  ],
+  "paired_median_change": -47.0,
+  "paired_slower": 63,
+  "paired_faster": 781,
+  "newly_never_switch_vs_p0": 10,
+  "newly_switch_vs_p0": 0
+ },
+ {
+  "model": "relu-m32",
+  "prefix": 0,
+  "n_networks": 1024,
+  "never_switch": 0,
+  "switch_q25_median_q75": [
+   109.75,
+   130.0,
+   154.0
+  ],
+  "paired_median_change": 0.0,
+  "paired_slower": 0,
+  "paired_faster": 0,
+  "newly_never_switch_vs_p0": 0,
+  "newly_switch_vs_p0": 0
+ },
+ {
+  "model": "relu-m32",
+  "prefix": 64,
+  "n_networks": 1024,
+  "never_switch": 0,
+  "switch_q25_median_q75": [
+   95.0,
+   115.0,
+   141.0
+  ],
+  "paired_median_change": -14.0,
+  "paired_slower": 6,
+  "paired_faster": 1018,
+  "newly_never_switch_vs_p0": 0,
+  "newly_switch_vs_p0": 0
+ },
+ {
+  "model": "relu-m32",
+  "prefix": 128,
+  "n_networks": 1024,
+  "never_switch": 0,
+  "switch_q25_median_q75": [
+   91.0,
+   111.5,
+   138.0
+  ],
+  "paired_median_change": -18.0,
+  "paired_slower": 6,
+  "paired_faster": 1018,
+  "newly_never_switch_vs_p0": 0,
+  "newly_switch_vs_p0": 0
+ },
+ {
+  "model": "relu-m32",
+  "prefix": 256,
+  "n_networks": 1024,
+  "never_switch": 0,
+  "switch_q25_median_q75": [
+   87.0,
+   107.5,
+   134.0
+  ],
+  "paired_median_change": -22.0,
+  "paired_slower": 4,
+  "paired_faster": 1019,
+  "newly_never_switch_vs_p0": 0,
+  "newly_switch_vs_p0": 0
+ },
+ {
+  "model": "relu-m32",
+  "prefix": 512,
+  "n_networks": 1024,
+  "never_switch": 0,
+  "switch_q25_median_q75": [
+   83.0,
+   103.0,
+   129.0
+  ],
+  "paired_median_change": -26.0,
+  "paired_slower": 3,
+  "paired_faster": 1021,
+  "newly_never_switch_vs_p0": 0,
+  "newly_switch_vs_p0": 0
+ },
+ {
+  "model": "relu-m32",
+  "prefix": 2048,
+  "n_networks": 1024,
+  "never_switch": 0,
+  "switch_q25_median_q75": [
+   78.0,
+   96.0,
+   120.0
+  ],
+  "paired_median_change": -33.0,
+  "paired_slower": 3,
+  "paired_faster": 1021,
+  "newly_never_switch_vs_p0": 0,
+  "newly_switch_vs_p0": 0
+ },
+ {
+  "model": "relu-m32",
+  "prefix": 8192,
+  "n_networks": 1024,
+  "never_switch": 0,
+  "switch_q25_median_q75": [
+   75.0,
+   90.0,
+   111.0
+  ],
+  "paired_median_change": -38.0,
+  "paired_slower": 3,
+  "paired_faster": 1021,
+  "newly_never_switch_vs_p0": 0,
+  "newly_switch_vs_p0": 0
+ },
+ {
+  "model": "relu-m128",
+  "prefix": 0,
+  "n_networks": 1024,
+  "never_switch": 0,
+  "switch_q25_median_q75": [
+   71.0,
+   82.0,
+   95.0
+  ],
+  "paired_median_change": 0.0,
+  "paired_slower": 0,
+  "paired_faster": 0,
+  "newly_never_switch_vs_p0": 0,
+  "newly_switch_vs_p0": 0
+ },
+ {
+  "model": "relu-m128",
+  "prefix": 64,
+  "n_networks": 1024,
+  "never_switch": 0,
+  "switch_q25_median_q75": [
+   63.0,
+   75.0,
+   87.0
+  ],
+  "paired_median_change": -7.0,
+  "paired_slower": 0,
+  "paired_faster": 1024,
+  "newly_never_switch_vs_p0": 0,
+  "newly_switch_vs_p0": 0
+ },
+ {
+  "model": "relu-m128",
+  "prefix": 128,
+  "n_networks": 1024,
+  "never_switch": 0,
+  "switch_q25_median_q75": [
+   61.0,
+   72.0,
+   85.0
+  ],
+  "paired_median_change": -10.0,
+  "paired_slower": 0,
+  "paired_faster": 1023,
+  "newly_never_switch_vs_p0": 0,
+  "newly_switch_vs_p0": 0
+ },
+ {
+  "model": "relu-m128",
+  "prefix": 256,
+  "n_networks": 1024,
+  "never_switch": 0,
+  "switch_q25_median_q75": [
+   60.0,
+   70.0,
+   82.0
+  ],
+  "paired_median_change": -11.0,
+  "paired_slower": 1,
+  "paired_faster": 1021,
+  "newly_never_switch_vs_p0": 0,
+  "newly_switch_vs_p0": 0
+ },
+ {
+  "model": "relu-m128",
+  "prefix": 512,
+  "n_networks": 1024,
+  "never_switch": 0,
+  "switch_q25_median_q75": [
+   59.0,
+   69.0,
+   80.0
+  ],
+  "paired_median_change": -13.0,
+  "paired_slower": 3,
+  "paired_faster": 1019,
+  "newly_never_switch_vs_p0": 0,
+  "newly_switch_vs_p0": 0
+ },
+ {
+  "model": "relu-m128",
+  "prefix": 2048,
+  "n_networks": 1024,
+  "never_switch": 0,
+  "switch_q25_median_q75": [
+   59.0,
+   67.0,
+   77.0
+  ],
+  "paired_median_change": -15.0,
+  "paired_slower": 6,
+  "paired_faster": 1016,
+  "newly_never_switch_vs_p0": 0,
+  "newly_switch_vs_p0": 0
+ },
+ {
+  "model": "relu-m128",
+  "prefix": 8192,
+  "n_networks": 1024,
+  "never_switch": 0,
+  "switch_q25_median_q75": [
+   59.0,
+   67.0,
+   75.0
+  ],
+  "paired_median_change": -16.0,
+  "paired_slower": 14,
+  "paired_faster": 1009,
+  "newly_never_switch_vs_p0": 0,
+  "newly_switch_vs_p0": 0
+ },
+ {
+  "model": "linear-m8",
+  "prefix": 0,
+  "n_networks": 1024,
+  "never_switch": 0,
+  "switch_q25_median_q75": [
+   94.0,
+   108.0,
+   121.0
+  ],
+  "paired_median_change": 0.0,
+  "paired_slower": 0,
+  "paired_faster": 0,
+  "newly_never_switch_vs_p0": 0,
+  "newly_switch_vs_p0": 0
+ },
+ {
+  "model": "linear-m8",
+  "prefix": 64,
+  "n_networks": 1024,
+  "never_switch": 0,
+  "switch_q25_median_q75": [
+   89.0,
+   102.0,
+   114.0
+  ],
+  "paired_median_change": -6.0,
+  "paired_slower": 15,
+  "paired_faster": 995,
+  "newly_never_switch_vs_p0": 0,
+  "newly_switch_vs_p0": 0
+ },
+ {
+  "model": "linear-m8",
+  "prefix": 128,
+  "n_networks": 1024,
+  "never_switch": 0,
+  "switch_q25_median_q75": [
+   89.0,
+   101.0,
+   113.0
+  ],
+  "paired_median_change": -7.0,
+  "paired_slower": 56,
+  "paired_faster": 946,
+  "newly_never_switch_vs_p0": 0,
+  "newly_switch_vs_p0": 0
+ },
+ {
+  "model": "linear-m8",
+  "prefix": 256,
+  "n_networks": 1024,
+  "never_switch": 0,
+  "switch_q25_median_q75": [
+   91.0,
+   102.0,
+   112.0
+  ],
+  "paired_median_change": -6.0,
+  "paired_slower": 121,
+  "paired_faster": 871,
+  "newly_never_switch_vs_p0": 0,
+  "newly_switch_vs_p0": 0
+ },
+ {
+  "model": "linear-m8",
+  "prefix": 512,
+  "n_networks": 1024,
+  "never_switch": 0,
+  "switch_q25_median_q75": [
+   95.0,
+   104.0,
+   114.0
+  ],
+  "paired_median_change": -4.0,
+  "paired_slower": 259,
+  "paired_faster": 699,
+  "newly_never_switch_vs_p0": 0,
+  "newly_switch_vs_p0": 0
+ },
+ {
+  "model": "linear-m8",
+  "prefix": 2048,
+  "n_networks": 1024,
+  "never_switch": 0,
+  "switch_q25_median_q75": [
+   105.0,
+   113.0,
+   121.0
+  ],
+  "paired_median_change": 5.0,
+  "paired_slower": 748,
+  "paired_faster": 227,
+  "newly_never_switch_vs_p0": 0,
+  "newly_switch_vs_p0": 0
+ },
+ {
+  "model": "linear-m8",
+  "prefix": 8192,
+  "n_networks": 1024,
+  "never_switch": 0,
+  "switch_q25_median_q75": [
+   117.0,
+   125.0,
+   132.0
+  ],
+  "paired_median_change": 17.0,
+  "paired_slower": 990,
+  "paired_faster": 25,
+  "newly_never_switch_vs_p0": 0,
+  "newly_switch_vs_p0": 0
+ }
+]
