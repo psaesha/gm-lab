@@ -37,7 +37,7 @@ markers = [
 [tool.ruff]
 line-length = 100
 target-version = "py313"
-extend-exclude = ["1D"]
+extend-exclude = ["1D", "mnist"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "T20"]
