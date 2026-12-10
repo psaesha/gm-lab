@@ -1,9 +1,10 @@
 """
 Published coin-line results (MAIS issues #16, #19, #25)
 -------------------------------------------------------
-Every number here was copied from a MAIS issue on 2026-12-05. All are AI-produced
-"candidate, unscreened" results: our build is checked against them, and a disagreement is
-reported to the user, never resolved by editing a constant (engineering/rules/coin-line.md).
+Every number here was copied from a MAIS issue on 2026-12-05 (#19's Q(L) on 2026-12-10). All
+are AI-produced "candidate, unscreened" results: our build is checked against them, and a
+disagreement is reported to the user, never resolved by editing a constant
+(engineering/rules/coin-line.md).
 
 Each constant is a PublishedValue(value, source, read_on, status, note). Cells are keyed by
 (L, ε, m, σ, η) as Fractions; counts are proxy / goal / tie out of #19's 256 seeds at k = 1024
@@ -202,6 +203,14 @@ ISSUE_25 = PublishedValue(
     "MAIS #25 issue body",
 )
 
+GAUSSIAN_CONDITIONAL_Q = PublishedValue(
+    {4: 0.7230466, 8: 0.7293445, 16: 0.7349167},
+    "MAIS #19 issue body, 'The Gaussian conditional estimates are'",
+    read_on="2026-12-10",
+    note="Q(L) of MAIS-A8 Question 5.10 (MAIS-A8.tex:392-397); #19 reports each inside an "
+    "independent direct-Monte-Carlo 99% interval",
+)
+
 ALL_PUBLISHED = (
     INIT_LAW,
     OBSERVED_INIT,
@@ -219,4 +228,5 @@ ALL_PUBLISHED = (
     MAX_ABS_LOGIT,
     ISSUE_16,
     ISSUE_25,
+    GAUSSIAN_CONDITIONAL_Q,
 )

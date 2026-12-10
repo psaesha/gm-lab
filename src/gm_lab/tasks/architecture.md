@@ -16,6 +16,7 @@ single file `tasks/coin_line.py` that the manual first named.
 | `coin_line/game.py` | the game: coin distributions, states, labels, weights, encodings, policies and exact returns, the A8 check, tensors | settings, cell steps, checks |
 | `coin_line/settings.py` | the sweep config schema, cells, sweep and cell keys, the game check over a config | baseline, estimate |
 | `coin_line/published.py` | the published MAIS #16, #19 and #25 values | checks |
+| `coin_line/kernel_theory.py` | exact infinite-width quantities: the ReLU Gaussian-process and tangent kernels, Q(L), the kernel SVM's probe value, the NTK-to-A8 parameter map | `reports/kernel-quantities/`, the O90 configs |
 | `coin_line/checks.py` | the published checks E1–E5, S1–S10, I1–I6, Holm, the report | published-checks flow |
 | `coin_line/summaries.py` | the arrays saved per cell, summaries, tables | cell, tables |
 | `coin_line/cell_steps.py`, `sweep_steps.py`, `report_steps.py` | the flow steps (folders, identity, failure records) | the flows |
@@ -101,16 +102,39 @@ MAIS: no contract change — read-only. The definitions follow `MAIS/agendas/A8/
   - both encodings;
   - each hand-built bad set refused, and all problems listed at once;
   - right-share and coin-weights resolution and range errors;
-  - every invalid config refused with its key path, and the six shipped configs load with their cell counts;
+  - every invalid config refused with its key path, and the eight shipped configs load with their cell counts;
   - every published constant's shape and source;
-  - each check firing on a known-bad input.
+  - each check firing on a known-bad input;
+  - the kernel quantities (`test_kernel_theory.py`): both kernels against sampled wide networks; Genz's orthant
+    probability against the two-dimensional formula; Q(L) against direct sampling; the linear-kernel SVM giving
+    A8's proven −⌈L/2⌉; NTK training equal to A8 training at the mapped settings, written out independently.
 - **Layer 3:** n/a — no flow lives in `tasks/`; the flows' tests are described in the experiments doc.
 - **Layer 4:** the smoke sweep exercises the game end to end (L = 5, a coin-weights cell, ε = 0 cells).
 - **Layer 5** (`test_linear_limits.py`, slow): A8's linear-limit theorems and the starting law at scale (below).
+  `test_kernel_theory.py::test_q_matches_mais_issue_19` (slow, ~40 s): Q(4), Q(8), Q(16) against #19.
 - **Layer 6:** n/a here — full runs are in the experiments doc.
 
 ### LLM-judge points
 n/a — all assertions are deterministic.
+
+## Submodule: kernel quantities (`kernel_theory.py`)
+
+### Purpose
+Numbers A8 defines at infinite width that need no training: Q(L) of Question 5.10 (MAIS-O86, requested by O91), and
+the ε > 0 kernel-SVM probe sign of Problem 7.3 (the last sentence of MAIS-O90). Also the map that lets the ordinary
+sweep run O90's NTK parameterization.
+
+### Helpers
+The module docstring lists them. Two choices a reader should know:
+- **Q(L) is a ratio of two orthant probabilities** computed by SciPy's Genz integrator with a fixed seed (so a rerun
+  is identical), and checked by an independent sampler.
+- **The kernel SVM is accepted only with a certificate.** The dual is solved by L-BFGS-B, then made exact by an
+  active-set solve when the Gram matrix has full rank, and the result must meet the optimality conditions or
+  `KernelSvmNotSolved` is raised. The linear kernel's Gram matrix has rank 3, so its coefficients are not unique and
+  are checked to a looser 1e−6.
+- **No NTK model exists.** NTK training at width m, unit start and step η is exactly A8 training at init scale
+  m^(−1/4) and step η/√m (ReLU is positively homogeneous), so `ntk_as_a8` maps the settings and the O90 configs
+  use the ordinary model. A width that is not a fourth power is refused, so both numbers stay exact.
 
 ## Submodule: published values and checks (`published.py`, `checks.py`)
 
@@ -126,7 +150,8 @@ Compare our build with what MAIS issues #16, #19 and #25 report, without ever ad
   - `VISIBLE_ROWS`, the 15 report.html rows at L = 4, ε = 0;
   - `EQUAL_CELL_MEAN_Q`, `EPSILON_ZERO_BY_LENGTH`, `MEDIAN_Q_CROSSOVER`, `POOLED_FINAL`, `TIME_PROFILE`,
     `STRICT_FLIPS`, `LOSS_INCREASES` and `MAX_ABS_LOGIT` (#19 RESULTS.md);
-  - `ISSUE_16` (k*(1) = 1) and `ISSUE_25` (the probe never falls at ε = 0).
+  - `ISSUE_16` (k*(1) = 1) and `ISSUE_25` (the probe never falls at ε = 0);
+  - `GAUSSIAN_CONDITIONAL_Q`, #19's Q(4), Q(8), Q(16), read 2026-12-10.
 
   Cells are keyed (L, ε, m, σ, η) with Fractions.
 - **`checks.py`:** each check is `(sweep) -> list[CheckResult]` and gives SKIPPED lines, with a reason, when the sweep
@@ -163,6 +188,15 @@ The game is deterministic, and nothing in `tasks/` draws randomness except throu
 - **Signs at ε = 0 are asserted from w₀ = 0 only.** All ε = 0 inputs lie in one plane, so a random start keeps its
   off-plane part forever while the in-plane part grows only like log k. Some starts keep the goal sign at coin-at-0
   states for an impractically long time.
+- **Kernel quantities (2026-12-10),** `reports/kernel-quantities/report.md`:
+  - Q(4), Q(8), Q(16) by Genz: 0.7230454, 0.7293433, 0.7349169. MAIS #19 gives 0.7230466, 0.7293445, 0.7349167
+    (all within 1.2e−6). 40 million direct draws agree within 2 SE.
+  - Kernel SVM at ε > 0, L = 4..16: the probe value is negative (goal side) with both the tangent and the
+    Gaussian-process kernel. The tangent kernel's support states are exactly those with the agent next to the coin,
+    as in A8's linear proof. The linear kernel gives −⌈L/2⌉ to 1e−5. Numerical, not a proof.
+- **MAIS #28 pilot (2026-12-10),** `reports/o90-ntk-check/report.md`, 128 seeds and 2,048 steps per cell. No probe
+  output fell, the shortcut share never fell between checkpoints, and every all-positive starting unit was still
+  all-positive at the end. A few networks with such a unit were still below zero but rising.
 - **Published checks** are listed above. On the smoke sweep (2026-12-06), E1–E5 PASS and the S-lines either PASS or
   are SKIPPED for want of cells.
 - **Prototype cross-check (2026-12-06, phase 3).** The user's prototype `1D/coinrun.py` was the one-time oracle.

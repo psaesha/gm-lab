@@ -25,6 +25,8 @@ SHIPPED = {
     "o8-scan-width-8": 84,
     "o8-scan-width-32": 84,
     "o8-scan-width-128": 84,
+    "o90-ntk-check": 24,
+    "o90-ntk-pilot": 24,
 }
 
 BASE = """

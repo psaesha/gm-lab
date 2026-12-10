@@ -12,6 +12,7 @@ from gm_lab.readouts.dead_units import dead_unit_probability
 from gm_lab.tasks.coin_line.game import a8_coin_distribution, encode_absolute, training_states
 from gm_lab.tasks.coin_line.published import (
     ALL_PUBLISHED,
+    GAUSSIAN_CONDITIONAL_Q,
     INIT_LAW,
     NAMED_CELLS,
     READ_ON,
@@ -53,6 +54,8 @@ def test_counts_sum_to_256_wherever_all_three_are_given() -> None:
 
 
 def test_every_constant_has_a_source_and_the_date() -> None:
+    read_later = {id(GAUSSIAN_CONDITIONAL_Q): "2026-12-10"}
+    assert READ_ON == "2026-12-05"
     for constant in ALL_PUBLISHED:
-        assert constant.source and constant.read_on == READ_ON == "2026-12-05"
+        assert constant.source and constant.read_on == read_later.get(id(constant), READ_ON)
         assert constant.status == STATUS == "candidate, unscreened"
