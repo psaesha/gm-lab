@@ -37,6 +37,8 @@ SVM_LENGTHS = tuple(range(4, 17))
 MONTE_CARLO_DRAWS = 40_000_000
 MONTE_CARLO_SEED = 20261210
 KERNELS = {"tangent": relu_ntk, "gaussian_process": relu_gp_kernel, "linear": linear_kernel}
+MAIS = "https://github.com/Math-for-AI-Safety/MAIS"
+MAIS_A8_TEX = f"{MAIS}/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/agendas/A8/MAIS-A8.tex"
 
 
 def q_rows() -> list[dict[str, float | int]]:
@@ -81,6 +83,12 @@ def report_text(q: list[dict[str, float | int]], svm: list[dict[str, object]]) -
         "# Coin-line kernel quantities",
         "",
         "Rebuilt by `make_kernel_quantities.py`. Numerical, not proved.",
+        "",
+        f"Sources: [MAIS-A8]({MAIS_A8_TEX}) Question 5.10 "
+        f"([MAIS-O86]({MAIS}/blob/main/open-problems/MAIS-O86.md)) and "
+        f"Problem 7.3 ([MAIS-O90]({MAIS}/blob/main/open-problems/MAIS-O90.md)); "
+        f"Q(L) compared with [MAIS #19]({MAIS}/issues/19). "
+        "Full references: the README.",
         "",
         "## Q(L), MAIS-A8 Question 5.10",
         "",

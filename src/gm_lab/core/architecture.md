@@ -5,7 +5,7 @@
 Plumbing that knows no task: reading configs exactly, seeds and generators, write-once run and sweep folders, what a
 run records about itself, the runtime (dtype, threads, device), logging, and time-left arithmetic. Every experiment
 uses these, and nothing in `core/` imports from `tasks/`, `models/` or `experiments/`. `run_folder.py` is the only code
-that writes into `gm-lab/results/`. `config_reading.py` is the only code that reads a config file.
+that writes into `results/`. `config_reading.py` is the only code that reads a config file.
 
 ## Submodule map
 
@@ -96,8 +96,8 @@ per cell attempt) and `invocations/` (`<stamp>-start.json`, `<stamp>-end.json`, 
   `collect_environment` records the versions, platform, device and the threads read back, with no host or user name.
   `canonical_json` sorts keys, writes Fractions as "p/q" and refuses NaN.
 - `DTYPE = float64` everywhere. `pin_threads(n)` is set before any training, because CPU reruns are bit-exact only
-  with threads pinned (`MAIS/open-problems/O62/code/protocol.md:17-22`). `pick_device` raises `DeviceUnavailable`
-  for "cuda" without a GPU.
+  with threads pinned (MAIS `open-problems/O62/code/protocol.md`, "Pin the BLAS thread count", lines 293–295).
+  `pick_device` raises `DeviceUnavailable` for "cuda" without a GPU.
 - `setup_logging` runs once per `main()`. Console lines are one plain sentence, without a traceback. `bind_run_id`
   stamps `run=<id>` on every record. `log_to_file` adds a per-run file with full tracebacks. There are no bare
   `print` calls.

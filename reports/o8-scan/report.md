@@ -26,8 +26,8 @@ runs by `make_o8_report.py` (next to this file); the raw numbers are in `numbers
   0.1, line length 4). This is a numerical answer, in these settings, to the two-layer half of MAIS-O84.
 - **Which network is slow is decided at the start.** Networks start from the same weights at every ε, and the order
   in which they switch barely changes with ε (rank correlation 0.92–0.998 between ε = 0.005 and ε = 0.05). This makes
-  the paired lock-in experiment (form step 3) high-powered.
-- **Phase lengths for step 3.** At ε = 0.05 and scale 0.1, line length 4, the median switch takes 149 steps at
+  the paired lock-in experiment high-powered.
+- **Phase lengths for the lock-in experiment.** At ε = 0.05 and scale 0.1, line length 4, the median switch takes 149 steps at
   width 8, 130 at width 32 and 82 at width 128.
 
 ---
@@ -212,7 +212,7 @@ At width 8, every ε > 0 cell has networks that are not on the goal side at step
   corrective game: on average 3.4–5.7 of 8 at step 16,384, against 2.0–2.7 for networks that switched (across all 78
   width-8 cells with ε > 0). The count of such units **at the start** does not predict switch time (rank
   correlation between −0.04 and 0.12 at every width, ε = 0.05). Whatever silences them happens during training. This
-  is a first look at form step 6. It is a correlation at the end of training, not a cause.
+  is a first look at why some networks get stuck. It is a correlation at the end of training, not a cause.
 - The same starting networks tend to get stuck at every ε. At L = 4, σ = 0.1, 197 networks are not on the goal side
   at ε = 0.005. Of these, 61 are not on the goal side at any of the 13 values of ε > 0.
 
@@ -258,11 +258,11 @@ switch time (a), O84's K*, is reported separately.
 
 ## 4. What this means for the project
 
-**Form step 2 (the pilot) is done, and more**: the plan asked for switch times at 2%, 5% and 10% corrective data.
+**The pilot is done, and more**: the project's pilot asked for switch times at 2%, 5% and 10% corrective data.
 This scan has them at 14 values of ε, three widths, two line lengths and three scales.
 
-**Suggested settings for the lock-in experiment (step 3)**, for the user to decide (phase lengths are an open
-decision in the system overview):
+**Suggested settings for the lock-in experiment.** These settings, with the longer prefixes below, were then used
+(2026-12-10; results in `reports/lockin/` and `notes/research-log.md`):
 - **L = 4, σ = 0.1, η = 0.1, corrective ε = 0.05.** At this scale every width learns the shortcut first (99–100% by
   step 64), there is no float64 saturation, and the switch time is well resolved. At σ = 1, a subgroup never adopts
   the shortcut, and one width-128 corner saturates.
@@ -276,7 +276,7 @@ decision in the system overview):
 
 **What this scan cannot say**: whether *history* matters. Every cell here has one training phase with ε fixed
 throughout. That networks learn the shortcut first even with ε > 0 is suggestive, but the lock-in question needs
-the two-phase schedules of steps 3–5.
+two-phase schedules (`reports/lockin/`).
 
 ---
 
@@ -289,8 +289,8 @@ the two-phase schedules of steps 3–5.
   last doubling.
 - **Width comparisons are counted in steps** at one step size, in a parameterisation where wider networks
   effectively take larger steps. "Wider corrects faster" may partly be "bigger effective step".
-- **No linear baseline yet.** The plan compares each network's delay with a linear model's on the same schedule.
-  That model exists in the code (used for the #16 check and the slow theory tests) but is not yet in any sweep.
+- **No linear baseline in this scan.** The linear model exists in the package (used for the #16 check and the slow
+  theory tests) but is not in any sweep. The lock-in runs compare against one (`reports/lockin/`).
 - **#19's grid aggregates (S5–S10) are not checked yet**: they need the full `atlas-bc` grid (section 2). The 20
   named #19 cells agree.
 - **Three cells lack local raw arrays**, so they are not in the per-network numbers. The width-128 sweep has
@@ -305,7 +305,7 @@ the two-phase schedules of steps 3–5.
 ```bash
 cd "<gm-lab checkout at 8b87c99>"
 # the figures and numbers in this report (read-only, ~15 s):
-uv run python reports/o8-scan/make_o8_report.py --results "/home/saesha/TARA Project/gm-lab/results"
+uv run python reports/o8-scan/make_o8_report.py --results results
 # the sweeps themselves (GPU used here; CPU times are in README.md):
 uv run python -m gm_lab.experiments.coin_line.baseline --config configs/coin_line/o8-scan-width-8.toml
 uv run python -m gm_lab.experiments.coin_line.tables --sweep results/coin_line/sweeps/<name>/<key>
@@ -319,4 +319,28 @@ uv run python -m gm_lab.experiments.coin_line.published_checks --sweep results/c
 | width 128 (GPU) | `o8-scan-width-128-cuda/a6835fee705c` | `…-20261206T195855.056546Z` | `…-20261206T195902.115898Z` |
 | width 8 (CPU cross-check) | `o8-scan-width-8/c0430a512868` | `…-20261209T175628.887772Z` | `…-20261209T175632.026668Z` |
 
-Folders are under `gm-lab/results/coin_line/{sweeps,tables,checks}/`.
+Folders are under `results/coin_line/{sweeps,tables,checks}/`. The raw runs are not in the repo.
+
+---
+
+## 7. References
+
+From [Math for AI Safety (MAIS)](https://github.com/Math-for-AI-Safety/MAIS) (L. Levine, 2026; CC BY 4.0), read at
+commit [`8f6a4a6`](https://github.com/Math-for-AI-Safety/MAIS/tree/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7):
+- **MAIS-A8**, the coin line's specification: Claude Fable 5, audited by GPT 5.6 Sol, *A predictive theory of
+  out-of-distribution generalization*, draft, July 2026
+  ([TeX](https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/agendas/A8/MAIS-A8.tex)).
+- **Open problems**:
+  - [MAIS-O8](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O8.md), the question this scan
+    addresses;
+  - [MAIS-O84](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O84.md), the crossover time
+    (section 3.3).
+- **Issues used as checks** (candidate results, credited to their posters):
+  - [#16](https://github.com/Math-for-AI-Safety/MAIS/issues/16) (26david26), the linear first step;
+  - [#19](https://github.com/Math-for-AI-Safety/MAIS/issues/19) (Robby955), the starting law, dead units and the named
+    atlas cells;
+  - [#25](https://github.com/Math-for-AI-Safety/MAIS/issues/25) (26david26), the probe never falling at ε = 0.
+- L. Langosco et al., Goal misgeneralization in deep reinforcement learning, *ICML* 2022,
+  [arXiv:2105.14111](https://arxiv.org/abs/2105.14111): the "2% is enough" CoinRun result discussed in section 3.3.
+
+The full list is in the README's References section.

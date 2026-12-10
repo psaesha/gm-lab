@@ -2,6 +2,8 @@
 
 Rebuilt by `make_kernel_quantities.py`. Numerical, not proved.
 
+Sources: [MAIS-A8](https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/agendas/A8/MAIS-A8.tex) Question 5.10 ([MAIS-O86](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O86.md)) and Problem 7.3 ([MAIS-O90](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O90.md)); Q(L) compared with [MAIS #19](https://github.com/Math-for-AI-Safety/MAIS/issues/19). Full references: the README.
+
 ## Q(L), MAIS-A8 Question 5.10
 
 | L | Genz | Monte Carlo (40 million draws) | MAIS #19 |
