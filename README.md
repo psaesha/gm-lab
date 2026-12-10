@@ -4,12 +4,18 @@ Research code for **goal misgeneralisation** in a toy model. Suppose the goal we
 fit the training data perfectly. Which one does a neural network learn? And if a small amount of training data
 separates the two, how long does it take to move the network back onto the goal?
 
-The testbed is the **coin line** from MAIS-A8, a research agenda in the
-[Math for AI Safety (MAIS)](https://github.com/Math-for-AI-Safety/MAIS) repository
-([`agendas/A8/MAIS-A8.tex`](https://github.com/Math-for-AI-Safety/MAIS/blob/main/agendas/A8/MAIS-A8.tex)). It is a
-one-dimensional version of the CoinRun result of Langosco et al. (2022), where agents trained with the coin always at
-the end of the level learned to run to the end instead of to the coin. This repo was built for a TARA 2026 research
-project.
+The testbed is the **coin line** of **MAIS-A8**, *A predictive theory of out-of-distribution generalization*
+(Claude Fable 5, audited by GPT 5.6 Sol; draft, July 2026). A8 is a research agenda in
+[**Math for AI Safety (MAIS)**](https://github.com/Math-for-AI-Safety/MAIS), Lionel Levine's public repository of
+open mathematical problems for AI safety, and it expands the MAIS open problem
+[MAIS-O8](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O8.md). Every definition here
+(the game, the network, the training rule and the probe) is A8's, and the published results this code is checked
+against are from the [MAIS issue tracker](https://github.com/Math-for-AI-Safety/MAIS/issues). Line numbers cited in
+this repo refer to [`MAIS-A8.tex` at MAIS commit `8f6a4a6`](https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/agendas/A8/MAIS-A8.tex).
+
+The coin line is a one-dimensional version of the CoinRun result of Langosco et al. (2022), where agents trained
+with the coin always at the end of the level learned to run to the end instead of to the coin. This repo was built
+for a TARA 2026 research project. All sources are listed under [References](#references).
 
 ## The coin line in one paragraph
 
@@ -70,8 +76,9 @@ and [`reports/o90-ntk-check/report.md`](reports/o90-ntk-check/report.md).
 - Q(L) of A8 Question 5.10 at L = 4, 8 and 16 matches MAIS #19's values to within 1.2 × 10⁻⁶.
 - The kernel SVM's probe value is negative (the goal side) for L = 4..16, with both the tangent and the
   Gaussian-process kernel.
-- A pilot check of the claim in MAIS #28 (O90, ε = 0, NTK parameterisation, 128 seeds, 2,048 steps per setting) finds
-  no probe output that ever falls.
+- A pilot check of the claim in MAIS #28 finds no probe output that ever falls (ε = 0, NTK parameterisation, 128
+  seeds, 2,048 steps per setting). #28 is filed as a candidate solution to MAIS-O86; its ε = 0 bound is also the main
+  statement of MAIS-O90, hence the config name `o90-ntk-*`.
 
 ## Repository layout
 
@@ -268,3 +275,80 @@ uv run ruff format --check . && uv run ruff check . && uv run pyright  # format,
 
 A test marked `published` compares the code with a value from a MAIS issue. If one fails, that is a finding to
 report; the test is never edited to pass.
+
+## References
+
+### Math for AI Safety (MAIS)
+
+The task, its definitions, the open problems studied and the published values checked against all come from MAIS.
+MAIS is licensed [CC BY 4.0](https://github.com/Math-for-AI-Safety/MAIS/blob/main/LICENSE). By their own pages, its
+agendas are AI-written drafts and its issues are candidate results that no human has fully verified. Everything here
+was read at commit
+[`8f6a4a6`](https://github.com/Math-for-AI-Safety/MAIS/tree/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7) (26 November
+2026), and the issues between 5 and 10 December 2026.
+
+- **The repository.** L. Levine, *Math for AI Safety*, 2026. https://github.com/Math-for-AI-Safety/MAIS
+- **MAIS-P1.** L. Levine, *Math for AI Safety: An Invitation for Mathematicians*, September 2026 (under review),
+  [`papers/P1`](https://github.com/Math-for-AI-Safety/MAIS/tree/main/papers/P1). The survey that poses MAIS-O8 as its
+  headline problem 8.
+- **MAIS-A8**, the coin line's specification. Claude Fable 5, audited by GPT 5.6 Sol, *A predictive theory of
+  out-of-distribution generalization: which of two perfect policies does gradient descent select?*, draft, July 2026.
+  [Agenda page](https://github.com/Math-for-AI-Safety/MAIS/tree/main/agendas/A8),
+  [TeX at `8f6a4a6`](https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/agendas/A8/MAIS-A8.tex).
+  Used:
+  - the network and its backpropagation rule (lines 54–57 and 83–86);
+  - the game, coin distribution, training states and probe (114–182);
+  - the linear limit theorems (213–246);
+  - Question 5.10 and Problem 7.3.
+- **MAIS open problems studied**, all posed in A8:
+
+  | Problem | Title | In A8 | Here |
+  |---|---|---|---|
+  | [MAIS-O8](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O8.md) | A predictive theory of out-of-distribution generalization | Problem 5.1 | the O8 scan |
+  | [MAIS-O84](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O84.md) | The crossover time and its asymptotics | Problems 5.7, 7.2 | the 1/ε switch time |
+  | [MAIS-O86](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O86.md) | Does gradient descent match the Gaussian process posterior? | Question 5.10 | Q(L) |
+  | [MAIS-O90](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O90.md) | Does finite-width training inherit the kernel flow's selection? | Problem 7.3 | the kernel SVM probe sign; the #28 check |
+  | [MAIS-O91](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O91.md) | Numerical atlas of misgeneralization across widths and diversity | Problem 7.4 | the `atlas-*` configs |
+
+- **MAIS issues used as checks.** These are candidate results posted by contributors and credited to them:
+
+  | Issue | Title | Posted | Used for |
+  |---|---|---|---|
+  | [#16](https://github.com/Math-for-AI-Safety/MAIS/issues/16) | MAIS-O84 / Problem 7.2: candidate solution of the linear crossover exponent | 26david26, 2026-08-07 | check E3 (the first linear step) |
+  | [#19](https://github.com/Math-for-AI-Safety/MAIS/issues/19) | MAIS-O91: finite-step numerical atlas (Candidate) | Robby955, 2026-08-10 | checks E1, E2, S1–S10; Q(L) |
+  | [#25](https://github.com/Math-for-AI-Safety/MAIS/issues/25) | MAIS-O83: candidate negative resolution — no coin-lover in the standard family | 26david26, 2026-08-24 | checks E4, E5 (the probe never falls at ε = 0) |
+  | [#28](https://github.com/Math-for-AI-Safety/MAIS/issues/28) | MAIS-O86 candidate complete solution: the limit is 1, not the Gaussian process posterior Q(L) | 26david26, 2026-08-25 | the `o90-ntk-*` configs |
+  | [#35](https://github.com/Math-for-AI-Safety/MAIS/issues/35) | MAIS-O87: candidate negative resolution — the probe logit is eventually negative at every positive diversity | Robby955, 2026-09-13 | not used yet (its reinforcement-learning phase is not built) |
+
+  The exact values taken from them, each with its source and the date read, are in
+  [`src/gm_lab/tasks/coin_line/published.py`](src/gm_lab/tasks/coin_line/published.py).
+- **MAIS-O62's code protocol**
+  ([`open-problems/O62/code/protocol.md`](https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/open-problems/O62/code/protocol.md),
+  "Pin the BLAS thread count"), followed for pinning CPU threads.
+
+### Papers
+
+- L. Langosco, J. Koch, L. Sharkey, J. Pfau, L. Orseau and D. Krueger. Goal misgeneralization in deep reinforcement
+  learning. *ICML* 2022. [arXiv:2105.14111](https://arxiv.org/abs/2105.14111). The CoinRun result the coin line
+  models.
+- A. Jacot, F. Gabriel and C. Hongler. Neural tangent kernel: convergence and generalization in neural networks.
+  *NeurIPS* 2018. [arXiv:1806.07572](https://arxiv.org/abs/1806.07572). The tangent kernel and the NTK
+  parameterisation of the `o90-ntk-*` configs.
+- Y. Cho and L. Saul. Kernel methods for deep learning. *NeurIPS* 2009. The ReLU kernel formula in
+  `tasks/coin_line/kernel_theory.py`.
+- Y. LeCun, L. Bottou, Y. Bengio and P. Haffner. Gradient-based learning applied to document recognition.
+  *Proceedings of the IEEE* 86(11):2278–2324, 1998. [doi:10.1109/5.726791](https://doi.org/10.1109/5.726791). The
+  MNIST dataset.
+
+### Methods
+
+- E. B. Wilson. Probable inference, the law of succession, and statistical inference. *Journal of the American
+  Statistical Association* 22:209–212, 1927. Wilson 95% intervals on every share.
+- S. Holm. A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics*
+  6(2):65–70, 1979. The one Holm family over the statistical checks.
+- A. Genz's algorithm for multivariate normal probabilities, as implemented in SciPy's
+  `scipy.stats.multivariate_normal`. Used for Q(L).
+- Also standard: Fisher's exact test (#19's named cells), Spearman rank correlation (the O8 report), and standard
+  errors clustered by seed (#19's grid aggregates).
+
+Software: PyTorch, NumPy, SciPy and matplotlib, at the versions locked in `uv.lock`.

@@ -4,7 +4,7 @@
 
 One package per task. Each one holds the task's game or data, the config schema for its sweeps, the published values
 it is checked against, and the task-specific steps its experiment flows call. Today there is one task, the
-**coin line** of MAIS-A8 (MAIS repo, `agendas/A8/MAIS-A8.tex:114-182`), in `tasks/coin_line/`. Its game is used by the
+**coin line** of MAIS-A8 ([MAIS repo](https://github.com/Math-for-AI-Safety/MAIS), `agendas/A8/MAIS-A8.tex:114-182`), in `tasks/coin_line/`. Its game is used by the
 coin-line flows in `experiments/coin_line/` (see `../experiments/coin_line/architecture.md`). Its helpers build on
 `core/` (configs, seeds, run folders), `models/`, `training/`, `readouts/` and `analysis/`.
 
@@ -88,7 +88,9 @@ weights not summing to 1, coin at cell 0) is refused.
 
 ### Outside-systems contract
 MAIS: no contract change — read-only. The definitions follow `agendas/A8/MAIS-A8.tex` in the MAIS repo (commit
-`8f6a4a6`, 2026-11-26). Line numbers cited in this doc refer to that file.
+`8f6a4a6`, 2026-11-26:
+[permalink](https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/agendas/A8/MAIS-A8.tex)).
+Line numbers cited in this doc refer to that file. Every MAIS source used is listed in the README's References.
 
 ### Tests
 - **Layer 1:** n/a here — the platform facts the game relies on (exact decimals in TOML, float64) are in

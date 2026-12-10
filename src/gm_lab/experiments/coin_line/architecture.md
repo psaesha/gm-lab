@@ -2,7 +2,9 @@
 
 ## Overview
 
-The runnable experiments for MAIS-A8's coin line (`MAIS/agendas/A8/MAIS-A8.tex`). A config describes a grid of
+The runnable experiments for MAIS-A8's coin line
+([`agendas/A8/MAIS-A8.tex`](https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/agendas/A8/MAIS-A8.tex)
+in the MAIS repo, commit `8f6a4a6`; line numbers below refer to it). A config describes a grid of
 **cells**. Each cell is one setting (line length L, width m, init scale σ, step size η, coin distribution), and every
 seed in it trains at once by stacking weights. The **baseline** sweep trains the cells into a write-once sweep folder
 under `results/coin_line/sweeps/`. **Tables** and **published checks** read a finished sweep and each write a new

@@ -36,6 +36,7 @@ from gm_lab.tasks.coin_line.summaries import expected_cell_shapes
 
 CPU = torch.device("cpu")
 START_MATCH_TOL = 1e-12
+MAIS = "https://github.com/Math-for-AI-Safety/MAIS"
 
 
 def probe_column(line_length: int) -> int:
@@ -115,6 +116,12 @@ def report_text(sweep_dir: Path, rows: list[dict[str, object]]) -> str:
         "",
         f"Sweep: `{sweep_dir.parent.name}/{sweep_dir.name}` (under `results/coin_line/sweeps/`). "
         "Numerical, not proved; #28 is unscreened.",
+        "",
+        f"Sources: [MAIS #28]({MAIS}/issues/28), a candidate solution filed for "
+        f"[MAIS-O86]({MAIS}/blob/main/open-problems/MAIS-O86.md) whose ε = 0 bound "
+        "is also the main statement of "
+        f"[MAIS-O90]({MAIS}/blob/main/open-problems/MAIS-O90.md) (MAIS-A8 "
+        "Problem 7.3). Full references: the README.",
         "",
         "| L | NTK width | NTK step | NTK time | largest probe fall | shortcut share ever falls "
         "| shortcut share at end | #28 bound 1 − (15/16)^m | with all-positive unit "

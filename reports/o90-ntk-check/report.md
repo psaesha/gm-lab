@@ -2,6 +2,8 @@
 
 Sweep: `o90-ntk-pilot/b890e4cb8bad` (under `results/coin_line/sweeps/`). Numerical, not proved; #28 is unscreened.
 
+Sources: [MAIS #28](https://github.com/Math-for-AI-Safety/MAIS/issues/28), a candidate solution filed for [MAIS-O86](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O86.md) whose ε = 0 bound is also the main statement of [MAIS-O90](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O90.md) (MAIS-A8 Problem 7.3). Full references: the README.
+
 | L | NTK width | NTK step | NTK time | largest probe fall | shortcut share ever falls | shortcut share at end | #28 bound 1 − (15/16)^m | with all-positive unit | of those, unit still all-positive at end | of those, shortcut side at end | of those, not across yet (still rising) | most doublings still needed | without the unit, shortcut side at end |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 4 | 1 | 0.1 | 204.8 | 0.0e+00 | False | 0.359 | 0.062 | 6 / 128 | 6 | 6 | 0 (0) | – | 40 |

@@ -320,3 +320,27 @@ uv run python -m gm_lab.experiments.coin_line.published_checks --sweep results/c
 | width 8 (CPU cross-check) | `o8-scan-width-8/c0430a512868` | `…-20261209T175628.887772Z` | `…-20261209T175632.026668Z` |
 
 Folders are under `results/coin_line/{sweeps,tables,checks}/`. The raw runs are not in the repo.
+
+---
+
+## 7. References
+
+From [Math for AI Safety (MAIS)](https://github.com/Math-for-AI-Safety/MAIS) (L. Levine, 2026; CC BY 4.0), read at
+commit [`8f6a4a6`](https://github.com/Math-for-AI-Safety/MAIS/tree/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7):
+- **MAIS-A8**, the coin line's specification: Claude Fable 5, audited by GPT 5.6 Sol, *A predictive theory of
+  out-of-distribution generalization*, draft, July 2026
+  ([TeX](https://github.com/Math-for-AI-Safety/MAIS/blob/8f6a4a6fbbdb636935e6b60e216233e4cf0101c7/agendas/A8/MAIS-A8.tex)).
+- **Open problems**:
+  - [MAIS-O8](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O8.md), the question this scan
+    addresses;
+  - [MAIS-O84](https://github.com/Math-for-AI-Safety/MAIS/blob/main/open-problems/MAIS-O84.md), the crossover time
+    (section 3.3).
+- **Issues used as checks** (candidate results, credited to their posters):
+  - [#16](https://github.com/Math-for-AI-Safety/MAIS/issues/16) (26david26), the linear first step;
+  - [#19](https://github.com/Math-for-AI-Safety/MAIS/issues/19) (Robby955), the starting law, dead units and the named
+    atlas cells;
+  - [#25](https://github.com/Math-for-AI-Safety/MAIS/issues/25) (26david26), the probe never falling at ε = 0.
+- L. Langosco et al., Goal misgeneralization in deep reinforcement learning, *ICML* 2022,
+  [arXiv:2105.14111](https://arxiv.org/abs/2105.14111): the "2% is enough" CoinRun result discussed in section 3.3.
+
+The full list is in the README's References section.
